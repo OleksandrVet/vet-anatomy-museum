@@ -1,7 +1,7 @@
 const root=self.registration.scope
 const prefix='vetmuseum:'+root+':'
-const version=prefix+'26'
-const files=['index.html','museum.css?v=24','museum.js?v=24','access.js?v=26','emblem.svg','horse.webp','rooms.webp','app.webmanifest','icon192.png','icon512.png']
+const version=prefix+'27'
+const files=['index.html','museum.css?v=24','museum.js?v=24','access.js?v=26','emblem.svg','horse.webp','rooms.webp','app.webmanifest','icon192.png','icon512.png','install.html']
 const urls=files.map(f=>new URL(f,root).href)
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const cache=await caches.open(version)

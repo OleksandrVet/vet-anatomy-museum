@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="uk"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#061414">
+<title>Установити VetMuseum</title>
+<script>
+let pending
+window.addEventListener('beforeinstallprompt',e=>{
+ e.preventDefault()
+ pending=e
+})
+</script>
+<link rel="manifest" href="app.webmanifest">
+<style>
+body{background:#061414;color:#f6efe3;font:17px/1.55 system-ui;margin:5vh auto;padding:0 6%;max-width:480px}
+h1{font:36px Georgia}a,b{color:#ebcc90}button{background:#ebcc90;border:none;width:100%;padding:16px;border-radius:10px;color:#061414;font:bold 17px system-ui}section{margin:20px 0;border:1px solid #ebcc9055;border-radius:12px;padding:16px}p{margin:8px 0 18px}
+</style>
+<img width="64" src="emblem.svg" alt=""><h1>VetMuseum</h1>
+<button id="go">Установити застосунок</button>
+<p id="result" role="status"></p>
+<section id="steps"><b>Android · Chrome</b>
+<p>У звичайній вкладці відкрийте меню ⋮ біля адресного рядка. Виберіть «Додати на головний екран», потім «Установити».</p>
+<p>Якщо доступний тільки ярлик, спершу перейдіть до музею за посиланням нижче й додайте ярлик головної сторінки.</p>
+<b>iPhone · Safari</b><p>Натисніть «Поділитися» → «На початковий екран» → «Додати».</p></section>
+<a href="./?v=27">Відкрити музей →</a>
+<script>
+const go=document.querySelector('#go'),result=document.querySelector('#result')
+function done(){go.hidden=true;document.querySelector('#steps').hidden=true;result.textContent='VetMuseum уже встановлено.'}
+window.addEventListener('appinstalled',done)
+if(matchMedia('(display-mode: standalone)').matches||navigator.standalone)done()
+if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{})
+go.onclick=async()=>{
+ if(pending){
+  const e=pending
+  pending=null
+  try{await e.prompt();return}catch{}
+ }
+ result.textContent='Браузер зараз не пропонує автоматичного встановлення. Скористайтеся інструкцією нижче.'
+}
+</script></html>
