@@ -99,7 +99,7 @@ body:has(#route:not([hidden])) main *{scroll-margin-top:78px}
 #resources input{width:100%;margin:14px 0}
 #resources small,#resources strong{display:block}
 .isOffline .retry,.isOffline .photo a[href*="MediaSearch"]{display:none}.isOffline .photo:has(a[href*="MediaSearch"])::after{content:"Пошук фото доступний онлайн"}
-#doors #portal-organs i{background:url(lungs.webp) center/cover}
+#doors #portal-organs i{background:url(lungs.webp?v=37) center/114% auto no-repeat}
 #doors{grid-auto-rows:1fr}
 #viscera{color:#f9efdc}
 #viscera h2,#viscera h3{font:normal 34px Georgia;color:#f8e3bc;margin:14px 0}
