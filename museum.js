@@ -56,20 +56,11 @@ document.onfullscreenchange=()=>screenBtn.textContent=document.fullscreenElement
 let touring=false,restoring=false
 function remember(id){
  if(restoring||touring)return
- try{localStorage.vetLast=id}catch{}
  if(location.hash!=='#'+encodeURIComponent(id))history.pushState(null,'','#'+encodeURIComponent(id))
- resume(id)
 }
 function openItem(item){
  route.hidden=true;restoring=true;item.go();restoring=false;remember(item.id)
 }
-function resume(id){
- const item=db.find(x=>x.id===id),door=doors.find(d=>d.id===id)
- if(!item&&!door)return
- $('#resume').hidden=false;$('#resume b').textContent=item?.title||door.querySelector('b').textContent
- $('#resume').onclick=()=>item?openItem(item):door.click()
-}
-try{resume(localStorage.vetLast)}catch{}
 doors.forEach(d=>{
  const link=document.createElement('button')
  link.textContent=d.querySelector('b').textContent;link.onclick=()=>d.click();$('#links').append(link)
@@ -103,26 +94,6 @@ function visit(n){
 all('[data-tour]').forEach(b=>b.onclick=()=>visit(0))
 $('#prev').onclick=()=>visit(step-1);$('#next').onclick=()=>visit(step+1);$('#exit').onclick=home
 $('#horse').onclick=()=>openItem(db.find(x=>x.id==='spec1'))
-const today=db.filter(x=>x.section==='Анатомія'&&document.getElementById(x.id).querySelector('img'))
-const daily=today[Math.floor(Date.now()/86400000)%today.length]
-$('#daily b').textContent=daily.title+' →';$('#daily').onclick=()=>openItem(daily)
-const terms=rows5.slice(0,5)
-function shuffle(xs){const a=[...xs];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-$('#quiz').onclick=()=>{
- let n=0,score=0,questions=shuffle(terms)
- function btn(label,fn){const b=document.createElement('button');b.textContent=label;b.onclick=fn;b.style.cssText='display:block;width:100%;margin:9px 0';hits.append(b)}
- function ask(){
- hits.replaceChildren()
- if(n===questions.length){$('#heading').textContent='Результат · '+score+' / 5';btn('Спробувати ще раз',()=>$('#quiz').click());return}
- const x=questions[n];$('#heading').textContent='Самоперевірка · '+(n+1)+' / 5'
- hits.textContent='Як латиною називається «'+x[1]+'»?'
- for(const a of shuffle(terms))btn(a[2],()=>{
- if(a===x)score++
- hits.textContent=(a===x?'Правильно! ':'Правильна відповідь — ')+x[2]+'. '+x[3];n++;btn(n===5?'Результат':'Далі →',ask)
- })
- }
- ask();if(!box.open)box.showModal()
-}
 function syncStars(){
  for(const b of all('.saveItem')){const active=fav.has(b.dataset.key);b.textContent=active?'★ В обраному':'☆ До обраного';b.setAttribute('aria-pressed',String(active))}
 }
