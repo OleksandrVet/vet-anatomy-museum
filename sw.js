@@ -1,8 +1,7 @@
 const root=self.registration.scope
 const prefix='vetmuseum:'+root+':'
-const version=prefix+'35'
+const version=prefix+'36'
 const files=[
- 'organ-0-cecum.webp',
  'organ-0-ovary.webp',
  'organ-0-pancreas.webp',
  'organ-0-stomach.webp',
@@ -10,7 +9,6 @@ const files=[
  'organ-1-abomasum.webp',
  'organ-1-bladder.webp',
  'organ-1-cecum.webp',
- 'organ-1-colon.webp',
  'organ-1-heart.webp',
  'organ-1-kidney.webp',
  'organ-1-liver.webp',
@@ -27,9 +25,7 @@ const files=[
  'organ-1-trachea.webp',
  'organ-1-uterus.webp',
  'organ-2-abomasum.webp',
- 'organ-2-bladder.webp',
  'organ-2-cecum.webp',
- 'organ-2-colon.webp',
  'organ-2-heart.webp',
  'organ-2-kidney.webp',
  'organ-2-liver.webp',
@@ -45,7 +41,6 @@ const files=[
  'organ-2-testis.webp',
  'organ-2-trachea.webp',
  'organ-2-uterus.webp',
- 'organ-3-bladder.webp',
  'organ-3-cecum.webp',
  'organ-3-colon.webp',
  'organ-3-heart.webp',
@@ -61,7 +56,6 @@ const files=[
  'organ-3-trachea.webp',
  'organ-3-uterus.webp',
  'organ-4-bladder.webp',
- 'organ-4-cecum.webp',
  'organ-4-colon.webp',
  'organ-4-heart.webp',
  'organ-4-kidney.webp',
@@ -76,8 +70,6 @@ const files=[
  'organ-4-trachea.webp',
  'organ-4-uterus.webp',
  'organ-5-bladder.webp',
- 'organ-5-cecum.webp',
- 'organ-5-colon.webp',
  'organ-5-heart.webp',
  'organ-5-kidney.webp',
  'organ-5-liver.webp',
@@ -92,7 +84,6 @@ const files=[
  'organ-5-uterus.webp',
  'organ-6-bladder.webp',
  'organ-6-cecum.webp',
- 'organ-6-colon.webp',
  'organ-6-heart.webp',
  'organ-6-kidney.webp',
  'organ-6-liver.webp',
@@ -120,7 +111,7 @@ const files=[
  'organ-7-testis.webp',
  'organ-7-trachea.webp',
  'organ-7-uterus.webp',
- 'organModel4.webp','organModel5.webp','organModel6.webp','organModel7.webp','organModel8.webp','organModel9.webp','organModel10.webp','organModel11.webp','organModel12.webp','organModel13.webp','organModel14.webp','organ0.webp','organ1.webp','organ10.webp','organ11.webp','organ12.webp','organ13.webp','organ14.webp','organ15.webp','organ17.webp','organ18.webp','organ19.webp','organ2.webp','organ20.webp','organ21.webp','organ22.webp','organ23.webp','organ24.webp','organ25.webp','organ26.webp','organ27.webp','organ29.webp','organ3.webp','organ30.webp','organ31.webp','organ32.webp','organ34.webp','organ35.webp','organ36.webp','organ37.webp','organ39.webp','organ40.webp','organ41.webp','organ42.webp','organ43.webp','organ45.webp','organ46.webp','organ47.webp','organ5.webp','organ6.webp','organ7.webp','organ8.webp','organModel0.webp','organModel1.webp','organModel2.webp','organModel3.webp','index.html','museum.css?v=32','museum.js?v=31','access.js?v=32','emblem.svg','horse.webp','rooms.webp','organs.js?v=35','lungs.webp','app.webmanifest','icon192.png','icon512.png','install.html']
+ 'organModel4.webp','organModel5.webp','organModel6.webp','organModel7.webp','organModel8.webp','organModel9.webp','organModel10.webp','organModel11.webp','organModel12.webp','organModel13.webp','organModel14.webp','organ0.webp','organ1.webp','organ10.webp','organ11.webp','organ12.webp','organ13.webp','organ14.webp','organ15.webp','organ17.webp','organ18.webp','organ19.webp','organ2.webp','organ20.webp','organ21.webp','organ22.webp','organ23.webp','organ24.webp','organ25.webp','organ26.webp','organ27.webp','organ29.webp','organ3.webp','organ30.webp','organ31.webp','organ32.webp','organ34.webp','organ35.webp','organ36.webp','organ37.webp','organ39.webp','organ40.webp','organ41.webp','organ42.webp','organ43.webp','organ45.webp','organ46.webp','organ47.webp','organ5.webp','organ6.webp','organ7.webp','organ8.webp','organModel0.webp','organModel1.webp','organModel2.webp','organModel3.webp','index.html','museum.css?v=32','museum.js?v=31','access.js?v=32','emblem.svg','horse.webp','rooms.webp','organs.js?v=36','lungs.webp','app.webmanifest','icon192.png','icon512.png','install.html']
 const urls=files.map(f=>new URL(f,root).href)
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const cache=await caches.open(version)

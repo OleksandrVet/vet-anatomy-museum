@@ -12,6 +12,7 @@ const animals=[
 ]
 const systems=['Травна','Дихальна','Сечова','Статева','Серцево-судинна','Лімфатична']
 const ruminants=(common,...others)=>[common,common,common,...others]
+const withoutModel=new Set(['1-colon', '2-colon', '5-cecum', '5-colon', '6-colon', '0-cecum', '3-bladder', '2-bladder', '4-cecum'])
 const models={'0-heart':[0,1],'0-kidney':[2],'0-lungs':[3],
  '0-rumen':[4],'0-reticulum':[5],'0-omasum':[6],'0-abomasum':[7],
  '0-liver':[8],'0-smallintestine':[9],'0-spleen':[10],'0-uterus':[11],
@@ -170,7 +171,7 @@ function render(){
    if(!x[5][i]){node(col,'p','У цього виду шлунок однокамерний. Такого відділу немає.');continue}
    const id=i+'-'+x[0]
    const views=(models[id]||[]).map(n=>['organModel'+n+'.webp','Ілюстрація'+(n<2?' · Ракурс '+(n+1):({5:' · Комірки сітки',6:' · Листки книжки',11:' · Матка та яєчники',14:' · Спіральна петля'}[n]||''))])
-   if(!views.length)views.push(['organ-'+id+'.webp','Ілюстрація'])
+   if(!views.length&&!withoutModel.has(id))views.push(['organ-'+id+'.webp','Ілюстрація'])
    for(const [file,caption] of [...views,...(window.organPhotos[id]||[])]){
     const btn=node(col,'button','')
     btn.className='museum-zoom organPhoto'
