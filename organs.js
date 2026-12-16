@@ -136,6 +136,7 @@ const species=$('#animal'),other=$('#compareAnimal'),list=$('#organList'),system
 animals.forEach(([title],i)=>{species.add(new Option(title,i));other.add(new Option(i===0?'ВРХ':title,i))})
 systems.forEach((title,i)=>system.add(new Option(title,i)))
 const ids=['bovine','sheep','goat','horse','pig','dog','cat','rabbit']
+window.encyOrgans={organs,animals,ids,models,withoutModel}
 const key=(i,x)=>'organ-'+ids[i]+'-'+x[0]
 function node(parent,tag,text){
  const e=document.createElement(tag);e.textContent=text;parent.append(e);return e

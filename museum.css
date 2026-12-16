@@ -124,3 +124,32 @@ body:has(#route:not([hidden])) main *{scroll-margin-top:78px}
 #organList article{scroll-margin-top:90px}
 #organList .organPhoto{display:block;width:100%;max-width:520px;background:white;color:#16302e;margin:14px auto;padding:8px;border-radius:15px;cursor:zoom-in;font:16px/1.7 system-ui}
 #organList .organPhoto img{display:block;width:100%;height:auto;max-height:55vh;object-fit:contain}
+
+#ency-panel{color:#f2e9d8;scroll-margin-top:78px}
+#ency-panel h2,#ency-text h3{font:normal clamp(26px,5vw,38px)/1.16 Georgia;color:#ffe6b7;margin:12px 0;overflow-wrap:anywhere}
+#ency-panel .ency-controls>*{background:#0d2423;border:1px solid #66847c;border-radius:10px;color:white;font-size:16px;max-width:100%;min-width:0;padding:14px}
+#ency-panel .ency-controls input{flex:1 1 290px}
+#ency-panel input::placeholder{color:#bacac6}
+#ency-panel button{cursor:pointer;background:#122e2c;color:#ffe4b1;border:1px solid #536b60;padding:10px 12px;border-radius:10px;min-height:44px;font-size:16px;overflow-wrap:anywhere}
+#ency-panel button:hover,#ency-panel button[aria-pressed=true]{background:#e6c58c;color:#0b2424}
+#ency-panel #ency-letters button{min-width:41px}
+#ency-panel #ency-results{grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));margin:18px 0}
+#ency-panel #ency-results button{display:flex;flex-direction:column;text-align:left;gap:7px;padding:19px;background:linear-gradient(145deg,#143330,#0a1e1d);color:#f0eae0;line-height:1.52}
+#ency-panel #ency-results button:hover{border-color:#efca92;background:#173934}
+#ency-panel small{font-size:14px;color:#a6d4c6}
+#ency-panel strong{font:normal 24px/1.15 Georgia;color:#ffe2ae}
+#ency-panel em{color:#e4c697;font:italic 18px Georgia}
+#ency-panel #ency-count{display:inline-block;margin:0 15px 8px 0}
+#ency-text,#ency-sources{max-width:850px;padding:clamp(14px,3vw,30px);margin:18px auto;border-radius:16px;border:1px solid #536b60;background:#0b2120;font-size:18px;line-height:1.6;overflow-wrap:anywhere}
+#ency-text button{margin:3px}
+#ency-text h4{margin:22px 0 10px;color:#f1cf93}
+#ency-text div+div{margin-top:15px}
+#ency-panel .organPhoto{display:block;background:white;color:#132826;width:100%;max-width:400px;margin:12px auto;cursor:zoom-in}
+#ency-panel .organPhoto img{display:block;width:100%;max-height:42vh;object-fit:contain}
+#ency-sources summary{cursor:pointer;color:#efd199}
+#ency-sources a{color:#9ee7d1}
+#ency-panel [hidden]{display:none!important}
+@media(max-width:600px){#ency-panel select{width:100%}}
+#top #ency-panel{width:min(1180px,92%);margin-inline:auto;scroll-margin-top:66px}
+#ency-panel #ency-results span{font-size:16px}
+#ency-panel #ency-results button:focus-visible{outline:3px solid #edc588}

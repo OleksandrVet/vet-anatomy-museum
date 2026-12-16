@@ -14,9 +14,6 @@ for(const el of all('.spec,.utad-spec')){
  el.animate([{outline:'3px solid #dfbc7e'},{outline:'3px solid transparent'}],2500)
  })
 }
-rows5.forEach(x=>add('e'+x[1],x[1],'Енциклопедія',x.join(' '),()=>{
- $('#portal-ency').click();$('#ency-cat').selectedIndex=0;$('#ency-letters button').click();fill('#ency-q',x[1]);$('#ency-results').scrollIntoView({behavior:'instant'})
-}))
 rows6.forEach(x=>add(x[3],x[1],'3D',x.join(' '),()=>{
  $('#portal-3d').click();all('#v3-tabs button').find(t=>t.dataset.cat===x[0]).click();fill('#v3-search',x[1]);$('#v3-tabs').scrollIntoView({behavior:'instant'})
 }))
@@ -78,6 +75,7 @@ function restore(){
  restoring=false
 }
 window.initOrgans({add,remember,fav,syncStars})
+window.initEncyclopedia({add,db,openItem,remember,fav,syncStars})
 if(location.hash)restore()
 $('#up').onclick=()=>{route.hidden=true}
 $('.brand').onclick=()=>{route.hidden=true}
