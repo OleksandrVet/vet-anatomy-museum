@@ -63,6 +63,7 @@ $('#installMuseum').onclick=async()=>{
  if(installed||matchMedia('(display-mode: standalone)').matches||navigator.standalone){
   help.textContent=installed?'VetMuseum уже встановлено.':'Музей уже відкрито як застосунок.'
  }else{
+  if(/Android/i.test(navigator.userAgent)){location.href='install.html';return}
   if(promptEvent){
    const event=promptEvent
    promptEvent=null
