@@ -1,6 +1,7 @@
 const root=self.registration.scope
+const homeURL=new URL('index.html',root).href
 const prefix='vetmuseum:'+root+':'
-const version=prefix+'38'
+const version=prefix+'39'
 const files=['ency.js?v=38',
  'organ-0-ovary.webp',
  'organ-0-pancreas.webp',
@@ -126,11 +127,11 @@ self.addEventListener('fetch',e=>{
  const req=e.request
  if(req.method!=='GET')return
  const u=new URL(req.url)
- const page=req.mode==='navigate'&&[root,urls[0]].includes(u.origin+u.pathname)
+ const page=req.mode==='navigate'&&[root,homeURL].includes(u.origin+u.pathname)
  if(!page&&!urls.includes(req.url))return
  e.respondWith((async()=>{
   const cache=await caches.open(version)
-  const saved=await cache.match(page?urls[0]:req.url)
+  const saved=await cache.match(page?homeURL:req.url)
   if(page&&saved){
    const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),3500)
    try{
