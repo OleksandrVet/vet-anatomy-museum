@@ -170,6 +170,7 @@ function render(){
    if(!x[5][i]){node(col,'p','У цього виду шлунок однокамерний. Такого відділу немає.');continue}
    const id=i+'-'+x[0]
    const views=(models[id]||[]).map(n=>['organModel'+n+'.webp','Ілюстрація'+(n<2?' · Ракурс '+(n+1):({5:' · Комірки сітки',6:' · Листки книжки',11:' · Матка та яєчники',14:' · Спіральна петля'}[n]||''))])
+   if(!views.length)views.push(['organ-'+id+'.webp','Ілюстрація'])
    for(const [file,caption] of [...views,...(window.organPhotos[id]||[])]){
     const btn=node(col,'button','')
     btn.className='museum-zoom organPhoto'
