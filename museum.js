@@ -37,7 +37,7 @@ $('#saved').onclick=bookmarks;$('#dismiss').onclick=()=>box.close()
 $('#find').onsubmit=e=>{
  e.preventDefault();let v=$('#query').value.toLowerCase().trim();if(!v)return
  let keys=[['серце','серця','cor','heart'],['печінка','печінк','hepar','liver'],['скелет','skeleton'],['череп','cranium','skull'],['нирка','нирки','нирок','нирк','ren','kidney'],['легені','pulmo','lung']].find(a=>a.includes(v))||[v]
- show(db.filter(x=>keys.some(k=>['cor','ren'].includes(k)?x.words.split(/[^a-z]+/).includes(k):x.words.includes(k))).sort((a,b)=>Number(keys.includes(b.title.toLowerCase()))-Number(keys.includes(a.title.toLowerCase()))))
+ show(db.filter(x=>keys.some(k=>['cor','ren'].includes(k)?x.words.split(/[^a-z]+/).includes(k):k.split(/\s+/).every(word=>x.words.includes(word)))).sort((a,b)=>Number(keys.includes(b.title.toLowerCase()))-Number(keys.includes(a.title.toLowerCase()))))
 }
 addEventListener('scroll',()=>$('#up').hidden=scrollY<430)
 const menu=$('#menu'),drawer=$('#drawer'),route=$('#route')
@@ -77,6 +77,7 @@ function restore(){
  if(item)item.go();else if(door)door.click();else if(id==='home'){route.hidden=true;$('#home').scrollIntoView()}else if(!id||id==='top'){route.hidden=true;window.scrollTo(0,0)}
  restoring=false
 }
+window.initOrgans({add,remember,fav,syncStars})
 if(location.hash)restore()
 $('#up').onclick=()=>{route.hidden=true}
 $('.brand').onclick=()=>{route.hidden=true}

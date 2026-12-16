@@ -3,6 +3,9 @@ const $=s=>document.querySelector(s)
 const sources=document.createElement('section')
 const notes=document.createElement('section')
 sources.append(notes)
+const bibliography=document.createElement('p')
+bibliography.innerHTML='<b>Спланхнологія</b><br>König & Liebich, Veterinary Anatomy of Domestic Animals. Dyce, Sack & Wensing’s Textbook of Veterinary Anatomy. Varga, Textbook of Rabbit Medicine. <a href="https://open.lib.umn.edu/largeanimalanatomy/" target="_blank" rel="noopener">CVM Large Animal Anatomy · University of Minnesota</a>.'
+notes.append(bibliography)
 for(const sel of ['#v3-tabs + small','#utad-test > h2','#utad-test > p','#ency-panel > h2 + p']){
  const el=$(sel)
  if(el)notes.append(el)
