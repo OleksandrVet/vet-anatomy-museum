@@ -63,13 +63,19 @@ $('#installMuseum').onclick=async()=>{
  if(installed||matchMedia('(display-mode: standalone)').matches||navigator.standalone){
   help.textContent=installed?'VetMuseum уже встановлено.':'Музей уже відкрито як застосунок.'
  }else{
-  if(/Android/i.test(navigator.userAgent)){location.href='install.html';return}
   if(promptEvent){
    const event=promptEvent
    promptEvent=null
    try{await event.prompt();return}catch{}
   }
-  help.innerHTML='<p><b>Android</b><br>У звичайній вкладці Chrome натисніть ⋮ → «Додати на головний екран» → «Установити». Якщо доступний лише ярлик, можна додати його.</p><p><b>iPhone або iPad</b><br>У Safari натисніть «Поділитися» → «На початковий екран» → «Додати».</p>'
+  const ua=navigator.userAgent
+  if(/iPhone|iPad|iPod/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)){
+   help.innerHTML='<p>У Safari натисніть «Поділитися» → «На початковий екран». Якщо є перемикач «Відкривати як вебзастосунок», увімкніть його. Натисніть «Додати».</p>'
+  }else if(/Android/i.test(ua)){
+   help.innerHTML='<p>У Chrome натисніть ⋮ → «Додати на головний екран» → «Установити». Якщо доступний лише ярлик, можна додати його.</p><p><a href="install.html">Інший варіант — APK для Android</a></p>'
+  }else{
+   help.innerHTML='<p>У Chrome або Edge натисніть значок встановлення в адресному рядку, якщо він доступний. Також можна відкрити меню браузера й вибрати встановлення сайту як застосунку.</p>'
+  }
  }
  show('Установити застосунок',help)
 }
