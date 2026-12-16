@@ -51,23 +51,36 @@ function show(label,body){
 $('#credits').onclick=()=>show('Джерела та авторство',sources)
 const offline=document.createElement('section')
 offline.innerHTML='<h3 role="status"></h3><p>Без інтернету доступні описи, пошук, енциклопедія, обране й вбудовані ілюстрації. Для зовнішніх фотографій та обертання 3D-моделей потрібен інтернет.</p><p>Встановлення не обов’язкове. Музей можна відкрити за збереженим посиланням.</p>'
-let promptEvent=null, installed=false
-window.addEventListener('beforeinstallprompt',event=>{
- event.preventDefault()
- installed=false
- promptEvent=event
-})
-window.addEventListener('appinstalled',()=>{promptEvent=null;installed=true})
+let installed=false
+const installButton=$('#installMuseum')
+function updateInstall(){
+ const ready=Boolean(window.vetInstallRequest)
+ installButton.textContent=ready?'Установити застосунок ✓':'Установити застосунок'
+ const help=dialog.querySelector('#installHelp')
+ if(!dialog.open||!help)return
+ if(installed){help.textContent='VetMuseum уже встановлено.';return}
+ if(!ready)return
+ const action=document.createElement('button')
+ action.style.cssText='float:none;position:static;width:100%;margin:16px 0'
+ action.textContent='Установити VetMuseum'
+ action.onclick=()=>{dialog.close();installButton.click()}
+ help.replaceChildren(action)
+}
+window.addEventListener('vetinstallready',()=>{installed=false;updateInstall()})
+window.addEventListener('appinstalled',()=>{window.vetInstallRequest=null;installed=true;updateInstall()})
+updateInstall()
 $('#installMuseum').onclick=async()=>{
  const help=document.createElement('div')
  if(installed||matchMedia('(display-mode: standalone)').matches||navigator.standalone){
   help.textContent=installed?'VetMuseum уже встановлено.':'Музей уже відкрито як застосунок.'
  }else{
-  if(promptEvent){
-   const event=promptEvent
-   promptEvent=null
+  if(window.vetInstallRequest){
+   const event=window.vetInstallRequest
+   window.vetInstallRequest=null
+   updateInstall()
    try{await event.prompt();return}catch{}
   }
+  help.id='installHelp'
   const ua=navigator.userAgent
   if(/iPhone|iPad|iPod/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)){
    help.innerHTML='<p>У Safari натисніть «Поділитися» → «На початковий екран». Якщо є перемикач «Відкривати як вебзастосунок», увімкніть його. Натисніть «Додати».</p>'
