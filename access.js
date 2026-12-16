@@ -51,32 +51,27 @@ function show(label,body){
 $('#credits').onclick=()=>show('Джерела та авторство',sources)
 const offline=document.createElement('section')
 offline.innerHTML='<h3 role="status"></h3><p>Без інтернету доступні описи, пошук, енциклопедія, обране й вбудовані ілюстрації. Для зовнішніх фотографій та обертання 3D-моделей потрібен інтернет.</p><p>Встановлення не обов’язкове. Музей можна відкрити за збереженим посиланням.</p>'
-const install=document.createElement('button')
-install.id='installMuseum'
-$('#offline').after(install)
-let promptEvent=null
-function refreshInstall(){
- install.hidden=matchMedia('(display-mode: standalone)').matches
- install.textContent=promptEvent?'Установити VetMuseum':'Як установити музей?'
-}
+let promptEvent=null, installed=false
 window.addEventListener('beforeinstallprompt',event=>{
  event.preventDefault()
+ installed=false
  promptEvent=event
- refreshInstall()
 })
-window.addEventListener('appinstalled',()=>{promptEvent=null;install.hidden=true})
-install.onclick=async()=>{
- if(promptEvent){
-  const event=promptEvent
-  promptEvent=null
-  refreshInstall()
-  try{await event.prompt();return}catch{}
+window.addEventListener('appinstalled',()=>{promptEvent=null;installed=true})
+$('#installMuseum').onclick=async()=>{
+ const help=document.createElement('div')
+ if(installed||matchMedia('(display-mode: standalone)').matches||navigator.standalone){
+  help.textContent=installed?'VetMuseum уже встановлено.':'Музей уже відкрито як застосунок.'
+ }else{
+  if(promptEvent){
+   const event=promptEvent
+   promptEvent=null
+   try{await event.prompt();return}catch{}
+  }
+  help.innerHTML='<p><b>Android</b><br>У звичайній вкладці Chrome натисніть ⋮ → «Додати на головний екран» → «Установити». Якщо доступний лише ярлик, можна додати його.</p><p><b>iPhone або iPad</b><br>У Safari натисніть «Поділитися» → «На початковий екран» → «Додати».</p>'
  }
- const help=document.createElement('p')
- help.textContent='Відкрийте музей у звичайній вкладці Chrome. Натисніть ⋮ біля адресного рядка → Додати на головний екран → Установити. Якщо доступний лише ярлик, його теж можна використовувати для запуску музею. Для роботи без мережі дочекайтеся позначки «Офлайн-доступ ✓» у меню музею.'
- show('Установлення на Android',help)
+ show('Установити застосунок',help)
 }
-refreshInstall()
 const status=offline.querySelector('h3')
 status.textContent='Зберігаємо музей на пристрої…'
 $('#offline').onclick=()=>show('Офлайн-доступ',offline)
