@@ -102,7 +102,7 @@ for(const el of all('.spec,.utad-spec')){
  b.onclick=()=>{if(fav.has(el.id))fav.delete(el.id);else fav.add(el.id);try{localStorage.vetSaved=JSON.stringify([...fav])}catch{}syncStars()}
  el.querySelector('.info')?.append(b)
  const img=el.querySelector('.photo img')
- if(!img){const a=el.querySelector('.photo a');if(a&&a.href.includes('search='))a.textContent='Шукати фото на Wikimedia Commons ↗';continue}
+ if(!img){const a=el.querySelector('.photo a');if(a&&a.href.includes('search='))a.textContent='Знайти фото ↗';continue}
  function failed(){
  if(img.naturalWidth||!img.complete||!img.src||img.dataset.recovery)return
  img.dataset.recovery='1'

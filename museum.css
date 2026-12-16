@@ -90,3 +90,12 @@ body:has(#route:not([hidden])) main *{scroll-margin-top:78px}
 #top #hero h1 em{display:block;max-width:8.5em}
 #top #hero h1{max-width:10em}
 @media(max-width:760px){#top #hero h1 em{max-width:100%;font-size:.88em}#top #hero h1{max-width:100%}}
+#resources{max-height:82dvh;width:min(92%,680px);padding:22px;background:#0c2020;color:#f7efe4;border:1px solid var(--line);border-radius:16px;overflow-wrap:anywhere;line-height:1.5}
+#resources::backdrop{background:#000a}
+#resources button{float:right;position:sticky;top:0;cursor:pointer;background:var(--gold);width:44px;color:#111}
+#resources h2{margin:0 0 16px;color:var(--gold);font:26px Georgia}
+#resources article{border-top:1px solid var(--line);padding:14px 0}
+#resources a{color:var(--gold)}
+#resources input{width:100%;margin:14px 0}
+#resources small,#resources strong{display:block}
+.isOffline .retry,.isOffline .photo a[href*="MediaSearch"]{display:none}.isOffline .photo:has(a[href*="MediaSearch"])::after{content:"Пошук фото доступний онлайн"}
