@@ -39,6 +39,15 @@ for(const x of window.rows6){
 }
 const field=document.createElement('input')
 field.type='search';field.placeholder='Назва експоната';field.setAttribute('aria-label','Знайти джерело')
+for(const [, ,author,url,license,terms] of Object.values(window.organPhotos).flat()){
+ const line=document.createElement('article')
+ for(const [label,href] of [[decodeURIComponent(url.split('File:').pop()).replaceAll('_',' '),url],[license,terms]]){
+  const a=document.createElement('a');a.href=href;a.target='_blank';a.rel='noopener';a.textContent=label
+  line.append(a)
+  if(href===url)line.append(' · '+author+' · Wikimedia Commons · WebP · ')
+ }
+ entries.push(line)
+}
 sources.append(field,...entries)
 field.oninput=()=>{for(const el of entries)el.hidden=!el.textContent.toLowerCase().includes(field.value.toLowerCase().trim())}
 const dialog=document.createElement('dialog')

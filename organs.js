@@ -1,3 +1,4 @@
+window.organPhotos={"0-stomach": [["organ0.webp", "Фото · Шлунок і кишківник", "Momotarou2012", "https://commons.wikimedia.org/wiki/File:Stomach_and_intestine_of_cattle.jpg", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0"]], "0-liver": [["organ1.webp", "Фото", "Museum of Veterinary Anatomy FMVZ USP / Wagner Souza e Silva", "https://commons.wikimedia.org/wiki/File:Bovine_liver.jpg", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0"]], "0-pancreas": [["organ2.webp", "Фото · Вивідні протоки", "Museum of Veterinary Anatomy FMVZ USP / Wagner Souza e Silva", "https://commons.wikimedia.org/wiki/File:Bovine_pancreas_excretory_system.jpg", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0"]], "0-kidney": [["organ3.webp", "Фото · Судинний зліпок", "Wagner Souza e Silva", "https://commons.wikimedia.org/wiki/File:Bovine_kidney-FMVZ_USP-04.jpeg", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0"], ["organ47.webp", "Фото", "Museum of Veterinary Anatomy FMVZ USP / Wagner Souza e Silva", "https://commons.wikimedia.org/wiki/File:Glycerination_of_Bovine_kidney.jpg", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0"]], "0-testis": [["organ5.webp", "Фото", "Wagner Souza e Silva", "https://commons.wikimedia.org/wiki/File:Ox_testis-_FMVZ_USP-14.jpg", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0"]], "1-stomach": [["organ6.webp", "Фото · Рубець", "User:Uwe Gille", "https://commons.wikimedia.org/wiki/File:Rumen-sheep2.jpg", "CC BY 2.5", "https://creativecommons.org/licenses/by/2.5"]], "1-liver": [["organ7.webp", "Фото · Жовчні протоки", "Wagner Souza e Silva", "https://commons.wikimedia.org/wiki/File:Sheep_liver_(bile_ducts).jpg", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0"]], "1-kidney": [["organ8.webp", "Фото", "Jurfeld", "https://commons.wikimedia.org/wiki/File:Kidney_of_lamb_3.jpg", "CC BY 4.0", "https://creativecommons.org/licenses/by/4.0"]], "2-liver": [["organ10.webp", "Фото · Жовчні протоки", "Wagner Souza e Silva", "https://commons.wikimedia.org/wiki/File:Goat_liver_(bile_ducts).jpg", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0"]], "2-kidney": [["organ11.webp", "Фото · Розріз нирки", "Kvr.lohith", "https://commons.wikimedia.org/wiki/File:Cross_sextion_of_a_kidney(goat).jpg", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0"]], "2-uterus": [["organ12.webp", "Фото", "Wagner Souza e Silva", "https://commons.wikimedia.org/wiki/File:Goat_uterus--_FMVZ_USP-29.jpg", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0"]], "3-stomach": [["organ13.webp", "Фото", "Wagner Souza e Silva", "https://commons.wikimedia.org/wiki/File:Equine_stomach-FMVZ_USP-25.jpeg", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0"]], "3-liver": [["organ14.webp", "Фото · Жовчні протоки", "Museum of Veterinary Anatomy FMVZ USP / Wagner Souza e Silva", "https://commons.wikimedia.org/wiki/File:Equine_liver.jpg", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0"]], "3-colon": [["organ15.webp", "Фото", "Wagner Souza e Silva", "https://commons.wikimedia.org/wiki/File:Equine_colon.jpg", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0"]], "3-lungs": [["organ17.webp", "Фото", "Medvedev", "https://commons.wikimedia.org/wiki/File:PferdeLunge_voll.jpg", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0"]], "3-testis": [["organ18.webp", "Фото · Сім’яник і лозоподібне сплетення", "Wagner Souza e Silva", "https://commons.wikimedia.org/wiki/File:Horse_testis_and_pampiniform_plexus-_FMVZ_USP-13.jpg", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0"]], "4-liver": [["organ19.webp", "Фото · Протоки печінки", "Museum of Veterinary Anatomy FMVZ USP / Wagner Souza e Silva", "https://commons.wikimedia.org/wiki/File:Domestic_pig_liver.jpg", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0"]], "4-lungs": [["organ20.webp", "Фото", "Pöllö", "https://commons.wikimedia.org/wiki/File:Pig_lungs.jpg", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0"]], "4-kidney": [["organ21.webp", "Фото · Судинний зліпок", "Wagner Souza e Silva", "https://commons.wikimedia.org/wiki/File:Domestic_pig_kidneys-FMVZ_USP-01.jpeg", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0"]], "4-uterus": [["organ22.webp", "Фото · Статеві органи свиноматки", "Wagner Souza e Silva", "https://commons.wikimedia.org/wiki/File:Female_reproductive_tract_of_a_pig-_FMVZ_USP-28.jpg", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0"]], "4-testis": [["organ23.webp", "Фото", "Wagner Souza e Silva", "https://commons.wikimedia.org/wiki/File:Domestic_pig_testis_01-_FMVZ_USP-12.jpg", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0"]], "5-stomach": [["organ24.webp", "Фото", "Wagner Souza e Silva", "https://commons.wikimedia.org/wiki/File:Dog_stomach.jpg", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0"]], "5-liver": [["organ25.webp", "Фото · Зліпок проток і судин", "Wagner Souza e Silva", "https://commons.wikimedia.org/wiki/File:Dog_liver.jpg", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0"]], "5-cecum": [["organ26.webp", "Фото", "Wagner Souza e Silva", "https://commons.wikimedia.org/wiki/File:Dog_cecum.jpg", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0"]], "5-lungs": [["organ27.webp", "Фото · Зліпок бронхів", "Wagner Souza e Silva", "https://commons.wikimedia.org/wiki/File:Dog_lungs.jpg", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0"]], "5-bladder": [["organ29.webp", "Фото", "Wagner Souza e Silva", "https://commons.wikimedia.org/wiki/File:Dog_urinary_bladder-_FMVZ_USP-18.jpg", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0"]], "5-uterus": [["organ30.webp", "Фото", "Museum of Veterinary Anatomy FMVZ USP / Wagner Souza e Silva", "https://commons.wikimedia.org/wiki/File:Uterus_of_a_dog.jpg", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0"]], "6-liver": [["organ31.webp", "Фото · Печінка з жовчним міхуром", "Wagner Souza e Silva", "https://commons.wikimedia.org/wiki/File:Cat_liver_with_gallbladder_01.jpg", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0"]], "7-stomach": [["organ32.webp", "Фото", "Wagner Souza e Silva", "https://commons.wikimedia.org/wiki/File:Rabbit_stomach.jpg", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0"]], "0-heart": [["organ34.webp", "Фото", "Museum of Veterinary Anatomy FMVZ USP / Wagner Souza e Silva", "https://commons.wikimedia.org/wiki/File:Bovine_heart.jpg", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0"]], "1-heart": [["organ35.webp", "Фото · Сухожилкові струни серця ягняти", "Greyzxq", "https://commons.wikimedia.org/wiki/File:Heart_strings_in_lamb_heart.jpg", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0"]], "2-heart": [["organ36.webp", "Фото", "Museum of Veterinary Anatomy FMVZ USP / Wagner Souza e Silva", "https://commons.wikimedia.org/wiki/File:Goat_heart_01.jpg", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0"]], "3-heart": [["organ37.webp", "Фото", "Museum of Veterinary Anatomy FMVZ USP / Wagner Souza e Silva", "https://commons.wikimedia.org/wiki/File:Equine_heart_01.jpg", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0"]], "5-heart": [["organ39.webp", "Фото", "Museum of Veterinary Anatomy FMVZ USP / Wagner Souza e Silva", "https://commons.wikimedia.org/wiki/File:Dog_heart_01.jpg", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0"]], "6-heart": [["organ40.webp", "Фото", "Museum of Veterinary Anatomy FMVZ USP / Wagner Souza e Silva", "https://commons.wikimedia.org/wiki/File:Cat_heart_01.jpg", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0"]], "7-heart": [["organ41.webp", "Фото · Серце й легені", "Peulle", "https://commons.wikimedia.org/wiki/File:Rabbit_heart_and_lungs_dissected.jpg", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0"]], "4-heart": [["organ42.webp", "Фото · Ракурс 1", "Gaisjonke", "https://commons.wikimedia.org/wiki/File:Pig_heart.JPG", "CC BY 3.0", "https://creativecommons.org/licenses/by/3.0"], ["organ43.webp", "Фото · Ракурс 2", "Pöllö", "https://commons.wikimedia.org/wiki/File:Pig%27s_heart.jpg", "CC BY 3.0", "https://creativecommons.org/licenses/by/3.0"]], "3-kidney": [["organ45.webp", "Фото · Поздовжній розріз", "Wagner Souza e Silva", "https://commons.wikimedia.org/wiki/File:Equine_kidney_(longitudinal_cut)-_FMVZ_USP-20.jpg", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0"]], "5-kidney": [["organ46.webp", "Фото · Судини нирок", "Wagner Souza e Silva", "https://commons.wikimedia.org/wiki/File:Dog_kidneys_(German_Shepherd).jpg", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0"]]};
 window.initOrgans=({add,remember,fav,syncStars})=>{
 const animals=[
  ['Велика рогата худоба','Bos taurus','ВРХ корова бика корови великої рогатої худоби'],
@@ -9,9 +10,14 @@ const animals=[
  ['Кіт','Felis catus','кішки кішка кота котів'],
  ['Кріль','Oryctolagus cuniculus','кролик кроля кролика кролів кролиця']
 ]
-const systems=['Травна','Дихальна','Сечова','Статева']
+const systems=['Травна','Дихальна','Сечова','Статева','Серцево-судинна']
 const ruminants=(common,...others)=>[common,common,common,...others]
+const models={'0-heart':[0,1],'0-kidney':[2],'0-lungs':[3]}
 const organs=[
+ ['heart',4,'Серце','Cor','М’язовий орган середостіння. Два передсердя приймають кров, а два шлуночки спрямовують її в мале й велике кола кровообігу.',[
+ ...Array(3).fill('Від дуги аорти зазвичай відходить одна велика гілка — плечоголовний стовбур.'),
+ 'Від дуги аорти відходить плечоголовний стовбур. Від нього бере початок і ліва підключична артерія.',
+ ...Array(4).fill('Від дуги аорти зазвичай окремо відходять плечоголовний стовбур і ліва підключична артерія.')]],
  ['stomach',0,'Шлунок','Gaster','Накопичує корм, перемішує його й забезпечує початкове перетравлення білків.',ruminants(
  'Чотири відділи — рубець, сітка, книжка й сичуг. У рубці та сітці відбувається мікробна ферментація. Сичуг містить залози, що виділяють шлунковий сік.',
  'Однокамерний. Світлу беззалозисту ділянку від залозистої відмежовує складчастий край — margo plicatus. Ліворуч виражений сліпий мішок.',
@@ -118,7 +124,11 @@ const plates={
 function node(parent,tag,text){
  const e=document.createElement(tag);e.textContent=text;parent.append(e);return e
 }
+const tabs=document.createElement('div')
+tabs.id='organTabs';list.before(tabs)
 function render(){
+ tabs.replaceChildren()
+
  const a=Number(species.value)
  animals.forEach((_,i)=>other.options[i+1].disabled=i===a)
  if(other.value===species.value)other.value=''
@@ -127,6 +137,11 @@ function render(){
   if(system.value!==''&&Number(system.value)!==x[1])continue
   const card=node(list,'article','')
   card.id=key(a,x)
+  const tab=node(tabs,'button',x[2])
+  tab.onclick=()=>{
+   for(const b of tabs.children)b.setAttribute('aria-pressed',String(b===tab))
+   card.tabIndex=-1;card.focus({preventScroll:true});card.scrollIntoView()
+  }
   node(card,'small',systems[x[1]]+' система')
   node(card,'h3',x[2])
   node(card,'em',x[3])
@@ -136,6 +151,15 @@ function render(){
   for(const i of other.value===''?[a]:[a,Number(other.value)]){
    const col=node(group,'section','')
    node(col,'b',animals[i][0]);node(col,'em',animals[i][1])
+   const id=i+'-'+x[0]
+   const views=(models[id]||[]).map(n=>['organModel'+n+'.webp','Ілюстрація'+(n<2?' · Ракурс '+(n+1):'')])
+   for(const [file,caption] of [...views,...(window.organPhotos[id]||[])]){
+    const btn=node(col,'button','')
+    btn.className='museum-zoom organPhoto'
+    const img=node(btn,'img','')
+    img.loading='lazy';img.alt=x[2]+' · '+animals[i][0]+' · '+caption;img.src=file
+    node(btn,'span',caption+'  ⤢')
+   }
    node(col,'p',x[5][i])
    const plate=plates[x[0]]?.[i]
    if(plate){
