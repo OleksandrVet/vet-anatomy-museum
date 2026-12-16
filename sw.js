@@ -1,8 +1,8 @@
 const root=self.registration.scope
 const homeURL=new URL('index.html',root).href
 const prefix='vetmuseum:'+root+':'
-const version=prefix+'39'
-const files=['ency.js?v=38',
+const version=prefix+'40'
+const files=['ency.js?v=40',
  'organ-0-ovary.webp',
  'organ-0-pancreas.webp',
  'organ-0-stomach.webp',
