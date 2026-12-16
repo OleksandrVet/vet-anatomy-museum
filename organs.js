@@ -136,14 +136,6 @@ animals.forEach(([title],i)=>{species.add(new Option(title,i));other.add(new Opt
 systems.forEach((title,i)=>system.add(new Option(title,i)))
 const ids=['bovine','sheep','goat','horse','pig','dog','cat','rabbit']
 const key=(i,x)=>'organ-'+ids[i]+'-'+x[0]
-const plates={
- stomach:{0:['abdomen-2','Bovine stomach'],4:['abdomen-1','gastric diverticulum']},
- kidney:{0:['abdomen-2','Bovine kidney dissected'],3:['abdomen-1','Dorsal section through an equine kidney']},
- liver:{3:['abdomen-1','Diaphragmatic surface of the equine liver']},
- lungs:Object.fromEntries([0,3,4].map(i=>[i,['thorax','Porcine, bovine, and equine lungs']])),
- uterus:Object.fromEntries([0,1,2,3].map(i=>[i,['pelvis-genitalia','Uterine body and horn differences']])),
- ovary:{0:['pelvis-genitalia','variations in ovarian morphology'],5:['pelvis-genitalia','variations in ovarian morphology']}
-}
 function node(parent,tag,text){
  const e=document.createElement(tag);e.textContent=text;parent.append(e);return e
 }
@@ -186,11 +178,6 @@ function render(){
     node(btn,'span',caption+'  ⤢')
    }
    node(col,'p',x[5][i])
-   const plate=plates[x[0]]?.[i]
-   if(plate){
-    const link=node(col,'a','Ілюстрація в атласі ↗')
-    link.target='_blank';link.rel='noopener';link.href='https://open.lib.umn.edu/largeanimalanatomy/chapter/'+plate[0]+'/#:~:text='+encodeURIComponent(plate[1])
-   }
    const star=node(col,'button','')
    star.className='saveItem';star.dataset.key=key(i,x)
    star.onclick=()=>{
