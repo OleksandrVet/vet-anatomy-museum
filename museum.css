@@ -175,3 +175,17 @@ body:has(#route:not([hidden])) main *{scroll-margin-top:78px}
 #defects .museum-zoom img:not([hidden]){display:block;width:100%;aspect-ratio:4/3;object-fit:contain}
 #defects .museum-zoom span{display:block;padding:8px}
 #defects .saveItem{margin:0}
+
+#museum-story{line-height:1.6;overflow-wrap:anywhere;font-size:16px}
+#museum-story h3{color:var(--gold);font:normal 23px/1.22 Georgia,serif;margin:1.25em 0 .55em}
+#museum-story .author-intro{text-align:center;clear:both;background:radial-gradient(ellipse at top,#21443d,transparent);border-block:1px solid var(--line);padding:20px 10px}
+#museum-story .author-intro h3{margin:.4em auto;max-width:420px}
+#museum-story blockquote{margin:0;border-left:2px solid var(--gold);padding-left:16px}
+#museum-story em{color:#edcf9e}
+#story-rooms{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:8px}
+#resources #story-rooms button{position:static;float:none;width:100%;text-align:left;background:#163430;color:var(--gold);border:1px solid var(--line);padding:12px;border-radius:12px;height:auto;white-space:normal;font:16px/1.45 system-ui}
+#story-rooms small{color:#e1eee9}
+#story-world details{border-top:1px solid var(--line)}
+#story-world summary{cursor:pointer;padding:12px 2px;color:var(--gold);font:600 16px/1.5 system-ui}
+#story-world ul{margin:0 0 14px;padding-left:22px}
+#story-world li{margin-bottom:6px}
