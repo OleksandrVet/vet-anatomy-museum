@@ -76,6 +76,7 @@ function restore(){
 }
 window.initOrgans({add,remember,fav,syncStars})
 window.initEncyclopedia({add,db,openItem,remember,fav,syncStars})
+window.initAnomalies({add,db,openItem,remember,fav,syncStars})
 if(location.hash)restore()
 $('#up').onclick=()=>{route.hidden=true}
 $('.brand').onclick=()=>{route.hidden=true}

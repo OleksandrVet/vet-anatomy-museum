@@ -117,7 +117,7 @@ body:has(#route:not([hidden])) main *{scroll-margin-top:78px}
 
 @media(max-width:700px){.organFilters{grid-template-columns:1fr 1fr;gap:4px 9px}.organFilters label:first-child{grid-column:1/-1}.organFilters select{padding:11px 5px;font-size:14px}#viscera h2{font-size:28px}}
 
-@media(max-width:760px){#doors #portal-organs{grid-column:1/-1;width:calc((100% - 10px)/2);justify-self:center}}
+
 #organTabs{display:flex;gap:7px;flex-wrap:wrap;margin-top:14px}
 #organTabs button{background:#16302e;color:white;padding:11px;border-radius:10px;border:1px solid #789c96}
 #organTabs button[aria-pressed=true],#organTabs button:hover{background:#0a776c}
@@ -153,3 +153,25 @@ body:has(#route:not([hidden])) main *{scroll-margin-top:78px}
 #top #ency-panel{width:min(1180px,92%);margin-inline:auto;scroll-margin-top:66px}
 #ency-panel #ency-results span{font-size:16px}
 #ency-panel #ency-results button:focus-visible{outline:3px solid #edc588}
+
+#doors #portal-defects i{background:url(anomaly.webp) center/contain no-repeat}
+#doors button i{filter:url(#museum-tone)}
+#doors button{min-width:0}
+#doors b{overflow-wrap:anywhere}
+@media(min-width:761px){#doors{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:1170px){#doors{grid-template-columns:repeat(6,minmax(0,1fr))}#doors b{font-size:clamp(17px,1.32vw,20px)}}
+#defects{width:min(1180px,92%);margin:28px auto;color:#f6efe1;line-height:1.55}
+#defects,#def-grid article{scroll-margin-top:84px}
+#defects h2,#defects h3{font:normal clamp(26px,4vw,40px)/1.14 Georgia;color:#ffe3ae;margin:10px 0}
+#defects h3{font-size:25px}
+#defects>p{max-width:730px}
+#defects small,#defects em{color:#a5d3c8;font-size:15px}
+#def-tabs,#def-grid article>div{display:flex;flex-wrap:wrap;gap:7px}
+#defects button{padding:10px 13px;min-height:44px;border:1px solid #796e54;background:#122b29;border-radius:10px;color:#f4dbad;font-size:15px;cursor:pointer}
+#defects button[aria-pressed=true]{background:#e5c285;color:#071918}
+#def-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,335px),1fr));gap:16px;margin-top:20px;align-items:start}
+#def-grid article{background:#0d2221;border:1px solid #435a51;border-radius:18px;padding:18px;min-width:0}
+#defects .museum-zoom{display:block;width:100%;padding:0;overflow:hidden;background:#061414;cursor:zoom-in;margin:15px 0 9px}
+#defects .museum-zoom img:not([hidden]){display:block;width:100%;aspect-ratio:4/3;object-fit:contain}
+#defects .museum-zoom span{display:block;padding:8px}
+#defects .saveItem{margin:0}
