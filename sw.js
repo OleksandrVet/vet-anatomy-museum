@@ -1,8 +1,8 @@
 const root=self.registration.scope
 const homeURL=new URL('index.html',root).href
 const prefix='vetmuseum:'+root+':'
-const version=prefix+'41'
-const files=["organDef25.webp", "organDef28.webp", "organDef34.webp", "organDef23.webp", "organDef30.webp", "organDef36.webp", "organDef20.webp", "organDef21.webp", "organDef24.webp", "organDef29.webp", "organDef32.webp", "organDef33.webp",'anomalies.js?v=41','anomaly.webp','organDef0.webp','organDef1.webp','organDef11.webp','organDef12.webp','organDef4.webp','organDef5.webp','organDef6.webp','organDef9.webp','ency.js?v=40',
+const version=prefix+'42'
+const files=["organDef42.webp", "organDef57.webp", "organDef3.webp", "organDef47.webp", "organDef8.webp", "organDef10.webp","organDef25.webp", "organDef28.webp", "organDef34.webp", "organDef23.webp", "organDef30.webp", "organDef36.webp", "organDef20.webp", "organDef21.webp", "organDef24.webp", "organDef29.webp", "organDef32.webp", "organDef33.webp",'anomalies.js?v=41','anomaly.webp','organDef0.webp','organDef1.webp','organDef11.webp','organDef12.webp','organDef4.webp','organDef5.webp','organDef6.webp','organDef9.webp','ency.js?v=40',
  'organ-0-ovary.webp',
  'organ-0-pancreas.webp',
  'organ-0-stomach.webp',
