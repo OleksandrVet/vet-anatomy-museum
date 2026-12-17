@@ -43,7 +43,15 @@ window.initAnomalies=({add,db,openItem,fav,syncStars,remember})=>{
  const cards=new Map()
  function filter(group){
   for(const b of tabs.children)b.setAttribute('aria-pressed',String(b.dataset.group===group))
-  for(const a of cards.values())a.hidden=group!=='Усі'&&a.dataset.group!==group
+  let visible=0
+  for(const a of cards.values()){
+   a.hidden=group!=='Усі'&&a.dataset.group!==group
+   if(!a.hidden) visible++
+  }
+  const total=cards.size
+  const noun=total%100>=11&&total%100<=14?'експонатів':total%10===1?'експонат':[2,3,4].includes(total%10)?'експонати':'експонатів'
+  door.querySelector('small').textContent=total+' '+noun
+  panel.querySelector('small').textContent='Тератологія · '+(visible===total?total+' '+noun:'Показано '+visible+' із '+total)
  }
  for(const g of new Set(['Усі',...items.map(x=>x[1])]))btn(tabs,g,()=>filter(g)).dataset.group=g
  function show(id){
@@ -60,7 +68,7 @@ window.initAnomalies=({add,db,openItem,fav,syncStars,remember})=>{
  for(const [n,g,title,latin,caption,look,detail,related] of items){
   const id='defect-'+n,a=el(grid,'article'),external=n>100
   cards.set(id,a);a.id=id;a.dataset.group=g
-  el(a,'small',g);el(a,'h3',title);el(a,'em',latin)
+  el(a,'small',g+' · № '+cards.size);el(a,'h3',title);el(a,'em',latin)
   const zoom=el(a,'button');zoom.className='museum-zoom'
   const img=el(zoom,'img');img.loading='lazy';img.alt=title+' · '+caption
   const label=el(zoom,'span','Збільшити фото ⤢')
