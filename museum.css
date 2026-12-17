@@ -189,3 +189,12 @@ body:has(#route:not([hidden])) main *{scroll-margin-top:78px}
 #story-world summary{cursor:pointer;padding:12px 2px;color:var(--gold);font:600 16px/1.5 system-ui}
 #story-world ul{margin:0 0 14px;padding-left:22px}
 #story-world li{margin-bottom:6px}
+
+#resources #study :is(select,button){position:static;float:none;display:block;width:100%;height:auto;min-height:46px;padding:10px;border-radius:10px;font:inherit;margin:8px 0 16px}
+#study select{background:#153934;color:#fff;border:1px solid var(--gold)}
+#study summary{padding:15px 0;color:var(--gold);cursor:pointer}
+#study details{border-top:1px solid var(--line);margin-top:10px}
+#study ol{padding-left:24px}
+#study li{margin-bottom:12px}
+#study li::marker,#study small{color:var(--gold)}
+#study h3{font:23px Georgia;margin:12px 0}
