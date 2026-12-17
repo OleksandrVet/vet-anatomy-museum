@@ -361,6 +361,7 @@ choice.onchange=()=>{
 choice.onchange()
 function openStudy(){show('Навчально-методичний центр',workshop)}
 $('#learn-open').onclick=openStudy
+$('#study-home').onclick=openStudy
 if(location.hash==='#study')document.addEventListener('DOMContentLoaded',openStudy,{once:true})
 dialog.addEventListener('close',()=>{if(location.hash==='#study')history.replaceState(null,'',location.pathname+location.search)})
 const offline=document.createElement('section')

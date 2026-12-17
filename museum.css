@@ -198,3 +198,10 @@ body:has(#route:not([hidden])) main *{scroll-margin-top:78px}
 #study li{margin-bottom:12px}
 #study li::marker,#study small{color:var(--gold)}
 #study h3{font:23px Georgia;margin:12px 0}
+
+#study-home{width:100%;display:flex;align-items:center;gap:clamp(10px,2vw,26px);text-align:left;padding:clamp(14px,2.3vw,28px);margin:16px 0 0;border:1px solid #b3965b;border-radius:16px;background:linear-gradient(105deg,#173e38,#0b2322 75%,#183731);color:var(--gold);height:auto;white-space:normal}
+#study-home:hover,#study-home:focus-visible{border-color:var(--gold);background:#174038}
+#study-home svg{flex:none;width:clamp(32px,5vw,58px);height:auto;fill:none;stroke:currentColor;stroke-width:1.5}
+#study-home b{display:block;font:clamp(18px,2vw,26px)/1.2 Georgia,serif;text-wrap:balance}
+#study-home small{display:block;margin-top:6px;font:14px/1.4 system-ui;color:#e1e6dc}
+#study-home svg:last-child{width:22px;margin-left:auto}
