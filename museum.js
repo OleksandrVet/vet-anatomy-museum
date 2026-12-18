@@ -55,6 +55,7 @@ function remember(id){
  if(restoring||touring)return
  if(location.hash!=='#'+encodeURIComponent(id))history.pushState(null,'','#'+encodeURIComponent(id))
 }
+window.visitStudyItem=(id,portal)=>{const item=db.find(x=>x.id===id);if(item)openItem(item);else document.getElementById("portal-"+portal).click();return !!item}
 function openItem(item){
  route.hidden=true;restoring=true;item.go();restoring=false;remember(item.id)
 }
