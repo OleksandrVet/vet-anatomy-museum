@@ -82,7 +82,7 @@ if(location.hash)restore()
 $('#up').onclick=()=>{route.hidden=true}
 $('.brand').onclick=()=>{route.hidden=true}
 window.addEventListener('popstate',restore)
-const tour=[['spec1','Скелет коня'],['eПечінка','Функції печінки'],['utad-306','Ліпідоз печінки'],[rows6[0][3],'Скелет собаки у 3D']]
+const tour=[['spec1','Скелет коня'],['eПечінка','Функції печінки'],['utad-306','Ліпідоз печінки'],['fb8e7afba65b439d86d404e37d6a0cc2','Скелет собаки у 3D']]
 let step=0
 function visit(n){
  if(n<0||n>=tour.length){home();return}
