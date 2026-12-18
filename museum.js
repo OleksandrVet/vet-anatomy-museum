@@ -8,7 +8,7 @@ for(const el of all('.spec,.utad-spec')){
  const path=el.matches('.utad-spec'), title=el.querySelector('h2,h3')?.textContent||el.querySelector('img').alt
  add(el.id,title,path?'Патологічна анатомія':'Анатомія',el.dataset.search||el.textContent,()=>{
  $('#portal-'+(path?'pathology':'anatomy')).click()
- if(path)fill('#utad-search','')
+ fill(path?'#utad-search':'#museum-search','')
  for(let p=el.parentElement;p;p=p.parentElement)if(p.tagName==='DETAILS')p.open=true
  el.scrollIntoView({behavior:'instant',block:'start'})
  el.animate([{outline:'3px solid #dfbc7e'},{outline:'3px solid transparent'}],2500)
@@ -32,7 +32,7 @@ function show(list,saved){
 function bookmarks(){show(db.filter(x=>fav.has(x.id)),true)}
 $('#saved').onclick=bookmarks;$('#dismiss').onclick=()=>box.close()
 $('#find').onsubmit=e=>{
- e.preventDefault();let v=$('#query').value.toLowerCase().trim();if(!v)return
+ e.preventDefault();let v=$('#query').value.toLowerCase().trim().replace(/мамут/g,'мамонт');if(!v)return
  let keys=[['серце','серця','cor','heart'],['печінка','печінк','hepar','liver'],['скелет','skeleton'],['череп','cranium','skull'],['нирка','нирки','нирок','нирк','ren','kidney'],['легені','pulmo','lung']].find(a=>a.includes(v))||[v]
  show(db.filter(x=>keys.some(k=>['cor','ren'].includes(k)?x.words.split(/[^a-z]+/).includes(k):k.split(/\s+/).every(word=>x.words.includes(word)))).sort((a,b)=>Number(keys.includes(b.title.toLowerCase()))-Number(keys.includes(a.title.toLowerCase()))))
 }

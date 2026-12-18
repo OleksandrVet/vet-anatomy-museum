@@ -19,7 +19,7 @@ s=re.sub(r'<a id="directInstall".*?</a>|<button id="installMuseum".*?</button>|<
 open(p,'w').write(s)
 p='assets/access.js'
 s=open(p).read()
-s=s[:s.index('offline.innerHTML=')]+"""offline.innerHTML='<h3>VetMuseum · Android 3.6</h3><p>Описи, пошук, обране та вбудовані ілюстрації доступні без мережі. Для зовнішніх фотографій і 3D потрібен інтернет.</p><a href="https://oleksandrvet.github.io/vet-anatomy-museum/install.html">Перевірити версію на сайті</a>'
+s=s[:s.index('offline.innerHTML=')]+"""offline.innerHTML='<h3>VetMuseum · Android 3.7</h3><p>Описи, пошук, обране та вбудовані ілюстрації доступні без мережі. Для зовнішніх фотографій і 3D потрібен інтернет.</p><a href="https://oleksandrvet.github.io/vet-anatomy-museum/install.html">Перевірити версію на сайті</a>'
 $('#offline').onclick=()=>show('Про застосунок',offline)
 $('#offline').textContent='Про застосунок'
 """+s[s.index("const frame=$('#v3-frame')"):]
