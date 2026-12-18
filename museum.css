@@ -215,3 +215,27 @@ body:has(#route:not([hidden])) main *{scroll-margin-top:78px}
 #study-back{position:fixed;bottom:calc(12px + env(safe-area-inset-bottom));left:12px;z-index:90;border-radius:30px;background:var(--gold);color:#09201f;box-shadow:0 2px 16px #0008;padding:12px 16px}
 #study-back[hidden]{display:none}
 @media(min-width:620px){#study .tracks{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+#atlas{margin:34px 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+#atlas,#atlas details{scroll-margin-top:100px}
+#atlas header{grid-column:1/-1;margin-bottom:10px;position:static;background:none;padding:0;display:block}
+#atlas header small{color:var(--gold);letter-spacing:2px;font:12px system-ui}
+#atlas #atlas-heading{font:clamp(24px,3vw,36px)/1.15 Georgia,serif;margin:10px 0;color:#fff4df}
+#atlas>details{background:linear-gradient(110deg,#123531,#0b2121);border:1px solid var(--line);border-radius:16px;min-width:0}
+#atlas>details[open]{grid-column:1/-1;border-color:var(--gold)}
+#atlas summary{display:flex;align-items:center;cursor:pointer;gap:14px;color:var(--gold);padding:18px;list-style:none;text-align:left}
+#atlas summary::-webkit-details-marker{display:none}
+#atlas summary:after{content:'+';margin-left:auto;font:24px Georgia}
+#atlas details[open]>summary:after{content:'−'}
+#atlas svg{width:36px;flex:none;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+#atlas b{font:22px Georgia}
+#atlas small{display:block;color:#d8e6de;margin-top:5px;font:14px/1.4 system-ui}
+#atlas>details>div{padding:0 18px 12px;max-width:850px;margin:auto;text-align:left;line-height:1.55}
+#atlas details details{border-top:1px solid var(--line);padding-bottom:6px}
+#atlas details details summary{padding:14px 0;font-weight:bold}
+#atlas i{color:#ecd2a1}
+#atlas .atlas-task{padding:12px;border-left:2px solid var(--gold);background:#ffffff09}
+#atlas button{display:block;width:100%;text-align:left;border:1px solid var(--line);border-radius:10px;white-space:normal;height:auto;min-height:44px;padding:10px;margin:6px 0;background:#163e38;color:#fff4df}
+#atlas button:hover,#atlas summary:hover{color:#ffdc90}
+@media(max-width:1000px){#atlas{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){#atlas{grid-template-columns:1fr;gap:9px}#atlas summary{padding:14px}}
