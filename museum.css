@@ -216,12 +216,18 @@ body:has(#route:not([hidden])) main *{scroll-margin-top:78px}
 #study-back[hidden]{display:none}
 @media(min-width:620px){#study .tracks{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
-#v3-tabs i.v3-cover,.hall-cover[data-plate]{color:var(--gold);background:radial-gradient(ellipse,#1c403b,#091f20 78%)}
-#v3-tabs i.v3-cover svg{display:block;box-sizing:border-box;width:100%;height:100%;padding:8px;stroke:currentColor;fill:none}
-#v3-tabs button.active i.v3-cover{color:#ffdb99;background:radial-gradient(ellipse,#30574b,#0a2625)}
-svg.museum-mark{display:inline-block;vertical-align:middle;width:23px;height:23px;flex:none;margin-right:7px;fill:none;stroke:var(--gold);stroke-width:1.55;stroke-linejoin:round;stroke-linecap:round;pointer-events:none}
-#study .tracks button svg.museum-mark{display:block;width:30px;height:30px;margin:0 auto 6px}
-#study .tracks button[aria-pressed=true] svg.museum-mark{stroke:#12322e}
-#ency-results svg.museum-mark{width:19px;height:19px}
-.utad-group>summary svg.museum-mark{width:29px;height:29px}
-#def-tabs button[aria-pressed=true] svg.museum-mark{stroke:#102521}
+#v3-tabs button[data-cat]{background:#0c2221;color:#fff6e6;border:1px solid #534a36;border-radius:16px;gap:6px}
+#v3-tabs button[data-cat].active{border-color:#edc588;box-shadow:0 0 0 1px inset #edc588}
+#v3-tabs button[data-cat] span{font:normal 17px/1.22 Georgia,serif;color:#fff6e6}
+#v3-tabs button[data-cat] small{color:#cdd2ce;margin-top:auto}
+#v3-tabs .tile4{display:block;flex:none;width:100%;aspect-ratio:1;background:url(exhibits35.webp) 0 0/400% 400%;mask-image:linear-gradient(black 84%,transparent)}
+.group>summary:has(.tile3){background:#0c2221;padding:0;flex-direction:column;align-items:stretch;min-height:0}
+.group>summary:has(.tile3):after{display:none}
+.group .hall-cover:has(.tile3){position:relative;z-index:auto;height:auto;background:#001111}
+.tile3{display:block;width:min(100%,245px);aspect-ratio:1;margin:auto;background:url(skeletons35.webp) 0 0/300% 300%}
+.group .hall-label strong{font:normal 22px/1.2 Georgia,serif;color:#fff6e6}
+.group .hall-label{padding:13px 16px}
+i.museum-mark{display:inline-block;vertical-align:middle;width:34px;height:34px;flex:none;margin-right:7px;border-radius:9px;pointer-events:none;background:url(marks35.webp) 0 0/600% 627%}
+#study .tracks button i.museum-mark{display:block;width:68px;height:68px;margin:0 auto 6px}
+#ency-results i.museum-mark{width:28px;height:28px}
+.utad-group>summary i.museum-mark{width:48px;height:48px}
