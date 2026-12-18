@@ -140,3 +140,54 @@ for(const selector of ['#organTabs','#resources','#ency-results']){
  new MutationObserver(update).observe(target,{childList:true,subtree:selector==='#resources'})
 }
 })()
+
+;(()=>{
+ const dialog=document.createElement('dialog')
+ dialog.id='feedback'
+ dialog.setAttribute('aria-labelledby','feedback-title')
+ dialog.innerHTML=`<button type="button" aria-label="Закрити">×</button>
+ <h2 id="feedback-title">Зворотний зв’язок</h2>
+ <form>
+ <label>Тема<select name="topic">
+ <option>Відгук про музей</option><option>Пропозиція</option><option>Неточність в описі</option><option>Технічна проблема</option><option>Запитання автору</option>
+ </select></label>
+ <label>Розділ або експонат <small>(необов’язково)</small><input name="place" maxlength="90" placeholder="Наприклад, череп коня"></label>
+ <label>Повідомлення<textarea name="message" rows="5" required maxlength="1000" placeholder="Що вам сподобалося або що варто покращити?"></textarea></label>
+ <p>Лист відкриється у вашій пошті. Перевірте його й натисніть «Надіслати».</p>
+ <button type="submit">Відкрити лист у пошті</button>
+ <button type="button" id="copy-feedback">Скопіювати текст</button>
+ <div role="status"></div>
+ <p>Якщо пошта не відкрилася, надішліть текст на <strong id="feedback-email"></strong></p>
+ </form>`
+ document.body.append(dialog)
+ const form=dialog.querySelector('form'), fields=form.elements, status=form.querySelector('[role=status]')
+ const email='11101986gjv@gmail.com'
+ if(!email)return
+ dialog.querySelector('#feedback-email').textContent=email
+ dialog.querySelector('button').onclick=()=>dialog.close()
+ function open(){
+  status.textContent=''
+  dialog.showModal()
+  dialog.scrollTop=0
+ }
+ document.querySelectorAll('[data-feedback]').forEach(b=>b.onclick=open)
+ if(location.hash==='#feedback')open()
+ function content(){
+  const text=fields.message.value.trim()
+  fields.message.setCustomValidity(text?'':'Напишіть повідомлення.')
+  if(!form.reportValidity())return
+  return [fields.topic.value,fields.place.value.trim(),text].filter(Boolean).join('\n\n')
+ }
+ fields.message.oninput=()=>fields.message.setCustomValidity('')
+ form.onsubmit=e=>{
+  e.preventDefault()
+  const body=content()
+  if(body) location.href='mailto:'+email+'?subject='+encodeURIComponent('VetMuseum — '+fields.topic.value)+'&body='+encodeURIComponent(body)
+ }
+ dialog.querySelector('#copy-feedback').onclick=async()=>{
+  const body=content()
+  if(!body)return
+  try{await navigator.clipboard.writeText(body);status.textContent='Текст скопійовано.'}
+  catch{fields.message.select();status.textContent='Скопіюйте виділене повідомлення вручну.'}
+ }
+})()

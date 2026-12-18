@@ -231,3 +231,15 @@ i.museum-mark{display:inline-block;vertical-align:middle;width:34px;height:34px;
 #study .tracks button i.museum-mark{display:block;width:68px;height:68px;margin:0 auto 6px}
 #ency-results i.museum-mark{width:28px;height:28px}
 .utad-group>summary i.museum-mark{width:48px;height:48px}
+
+#feedback-home{display:flex;gap:12px;align-items:center;justify-content:center;width:100%;margin:14px auto;padding:14px;border:1px solid var(--line);border-radius:16px;background:#0c2221;color:var(--gold);font:21px Georgia;cursor:pointer}
+#feedback-home i.museum-mark{background-position:100% 97.25%;width:46px;height:46px}
+#feedback{box-sizing:border-box;width:min(94%,500px);max-height:88vh;max-height:88dvh;background:#0c2221;color:#f9f2e7;border:1px solid var(--gold);border-radius:18px;padding:20px;font:16px/1.45 system-ui}
+#feedback::backdrop{background:#000b}
+#feedback h2{font:26px Georgia;color:var(--gold);margin:6px 0 20px}
+#feedback :is(input,select,textarea,button){display:block;width:100%;box-sizing:border-box;padding:11px;margin:5px 0 14px;background:#153934;color:white;font:inherit;border:1px solid #779b8c;border-radius:10px;min-height:44px}
+#feedback button{cursor:pointer;color:var(--gold)}
+#feedback button[type=submit]{background:var(--gold);color:#09221f;font-weight:650}
+#feedback>button{float:right;width:44px;font-size:24px;margin:0;padding:0}
+#feedback p{font-size:14px;color:#d0ded9;overflow-wrap:anywhere}
+#feedback strong,#feedback [role=status]{color:var(--gold)}

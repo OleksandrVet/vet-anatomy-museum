@@ -36,6 +36,11 @@ public final class Museum extends Activity {
             Uri u=req.getUrl();
             if(local(u))return false;
             if(!req.isForMainFrame())return !"https".equals(u.getScheme()) && !"about:blank".equals(u.toString());
+            if("mailto".equals(u.getScheme()) && req.hasGesture()){
+                try { startActivity(new Intent(Intent.ACTION_SENDTO,u)); }
+                catch(ActivityNotFoundException e){Toast.makeText(Museum.this,"Скопіюйте текст і адресу для надсилання",Toast.LENGTH_LONG).show();}
+                return true;
+            }
             if("https".equals(u.getScheme()) && req.hasGesture()){
                 try { startActivity(new Intent(Intent.ACTION_VIEW,u)); }
                 catch(ActivityNotFoundException e){Toast.makeText(Museum.this,"Браузер недоступний",Toast.LENGTH_SHORT).show();}
