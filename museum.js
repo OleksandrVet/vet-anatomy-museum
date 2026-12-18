@@ -191,3 +191,143 @@ for(const selector of ['#organTabs','#resources','#ency-results']){
   catch{fields.message.select();status.textContent='Скопіюйте виділене повідомлення вручну.'}
  }
 })()
+
+;(()=>{
+const glossary={
+ skull:['Череп','Cranium','Захищає головний мозок та утворює кісткову основу голови.'],
+ neck:['Шийні хребці','Vertebrae cervicales','Підтримують голову й забезпечують рухливість шиї.'],
+ ribs:['Ребра','Costae','Утворюють бічні стінки грудної клітки й беруть участь у диханні.'],
+ back:['Поперекові хребці','Vertebrae lumbales','Підтримують поперек і слугують місцем прикріплення м’язів спини.'],
+ blade:['Лопатка','Scapula','З’єднується з плечовою кісткою у плечовому суглобі.'],
+ thigh:['Стегнова кістка','Femur','Передає навантаження між кульшовим і колінним суглобами.'],
+ arch:['Дуга аорти','Arcus aortae','Спрямовує кров із висхідної частини аорти до низхідної та віддає гілки.'],
+ tip:['Верхівка серця','Apex cordis','Утворена лівим шлуночком. Допомагає визначити орієнтацію серця.'],
+ wind:['Трахея','Trachea','Проводить повітря до головних бронхів. Хрящі підтримують її просвіт.'],
+ lung:['Легеня','Pulmo','В альвеолах відбувається обмін кисню та вуглекислого газу.'],
+ caudal:['Каудальна частка легені','Lobus caudalis pulmonis','Розташована ближче до діафрагми й бере участь у газообміні.'],
+ renal:['Нирка','Ren','Фільтрує кров, утворює сечу та регулює водно-сольовий баланс.'],
+ hilum:['Ворота нирки','Hilus renalis','Ділянка проходження судин, нервів і сечоводу.'],
+ ureter:['Сечовід','Ureter','Проводить сечу від нирки до сечового міхура.'],
+ artery:['Ниркова артерія','Arteria renalis','Приносить до нирки кров із черевної аорти.'],
+ liver:['Печінка','Hepar','Утворює жовч і бере участь в обміні поживних речовин.'],
+ gall:['Жовчний міхур','Vesica biliaris','Накопичує та концентрує жовч. У коня жовчного міхура немає.'],
+ body:['Тіло сечового міхура','Corpus vesicae','Розтягується під час накопичення сечі.'],
+ outlet:['Шийка сечового міхура','Cervix vesicae','Звужена частина, що переходить у сечівник.'],
+ horn:['Ріг матки','Cornu uteri','Парна частина матки. У корови в одному з рогів зазвичай розвивається плід.'],
+ ovary:['Яєчник','Ovarium','У ньому дозрівають ооцити й утворюються статеві гормони.'],
+ testis:['Сім’яник','Testis','Утворює сперматозоїди та виробляє тестостерон.'],
+ epid:['Придаток сім’яника','Epididymis','Забезпечує дозрівання, накопичення й транспорт сперматозоїдів.'],
+ cord:['Сім’яний канатик','Funiculus spermaticus','У його складі проходять судини, нерви й сім’явиносна протока.']
+}
+const skeletons={
+ spec0:[['skull',88,22],['neck',73,26],['blade',53,28],['ribs',37,36],['thigh',12,33]],
+ spec1:[['skull',29,20],['neck',41,27],['blade',50,35],['ribs',59,44],['thigh',78,46]],
+ spec2:[['skull',16,30],['blade',32,39],['ribs',46,46],['back',65,33],['thigh',74,50]],
+ spec3:[['skull',20,18],['neck',33,28],['ribs',49,43],['back',68,31],['thigh',75,40]],
+ spec4:[['skull',20,17],['blade',39,31],['ribs',49,37],['back',65,27],['thigh',72,42]],
+ spec5:[['skull',26,30],['ribs',47,40],['back',60,34],['thigh',68,48]],
+ new0_0:[['skull',14,31],['neck',32,32],['ribs',53,39],['back',67,30],['thigh',83,49]],
+ new0_1:[['skull',22,21],['ribs',41,36],['back',58,30],['thigh',62,47]],
+ new0_3:[['skull',31,19],['neck',44,29],['ribs',62,42],['thigh',74,50]],
+ added0:[['skull',80,50],['ribs',58,43],['back',42,35],['thigh',27,50]],
+ domextra3:null
+}
+skeletons.domextra3=skeletons.spec4
+const points={
+ 'organModel0.webp':[['arch',60,13],['tip',50,91]],
+ 'organModel1.webp':[['arch',45,13],['tip',54,90]],
+ 'organModel2.webp':[['renal',35,35],['artery',81,37],['ureter',75,77]],
+ 'organModel3.webp':[['wind',50,20],['lung',27,37],['caudal',75,73]],
+ 'organModel8.webp':[['liver',67,36],['gall',21,75]],
+ 'organModel11.webp':[['horn',26,21],['ovary',78,40]],
+ 'organModel12.webp':[['testis',28,64],['epid',85,49],['cord',67,15]],
+ 'organModel13.webp':[['body',48,40],['outlet',50,82]]
+}
+for(let i=1;i<=7;i++){
+ points['organ-'+i+'-lungs.webp']=[['wind',50,14],['lung',30,39],['caudal',72,74]]
+ points['organ-'+i+'-kidney.webp']=[['renal',21,47],['hilum',i===3?43:39,50],['renal',77,48]]
+ points['organ-'+i+'-heart.webp']=[['arch',[0,56,60,59,56,61,58,57][i],18],['tip',50,87]]
+ if(![2,3].includes(i))points['organ-'+i+'-bladder.webp']=[['body',50,35],['outlet',50,81]]
+ if(i!==3)points['organ-'+i+'-liver.webp']=[['liver',65,32],['gall',...[null,[33,78],[38,71],null,[44,76],[58,70],[41,69],[41,67]][i]]]
+}
+const dialog=document.createElement('dialog')
+dialog.id='pins'
+dialog.setAttribute('aria-labelledby','pins-title')
+dialog.innerHTML=`<header><h2 id="pins-title"></h2><button aria-label="Закрити">×</button></header>
+<div class="pin-stage"><img referrerpolicy="no-referrer"><div></div></div>
+<button class="pin-toggle" aria-pressed="true">Сховати позначки</button>
+<section aria-live="polite"></section>`
+document.body.append(dialog)
+const picture=dialog.querySelector('img'),layer=picture.nextElementSibling,info=dialog.querySelector('section'),toggle=dialog.querySelector('.pin-toggle')
+dialog.querySelector('button').onclick=()=>dialog.close()
+const hint='Натисніть номер, щоб дізнатися назву й функцію структури.'
+function visibility(show){
+ layer.hidden=!show
+ toggle.textContent=show?'Сховати позначки':'Показати позначки'
+ toggle.setAttribute('aria-pressed',String(show))
+ for(const pin of layer.children)pin.setAttribute('aria-pressed','false')
+ info.textContent=show?hint:'Назвіть структури самостійно, а потім перевірте відповідь.'
+}
+toggle.onclick=()=>visibility(layer.hidden)
+function launch(img,items){
+ dialog.querySelector('h2').textContent=img.alt.split(' · Ілюстрація')[0]
+ picture.alt=img.alt
+ layer.replaceChildren()
+ for(const [key,x,y] of items){
+  const pin=document.createElement('button')
+  const no=layer.childElementCount+1
+  pin.textContent=no
+  pin.setAttribute('aria-label','Позначка '+no)
+  pin.style.left=x+'%';pin.style.top=y+'%'
+  pin.onclick=()=>{
+   for(const other of layer.children)other.setAttribute('aria-pressed',String(other===pin))
+   const [title,latin,description]=glossary[key]
+   info.innerHTML='<strong>'+no+'. '+title+'</strong><em lang="la">'+latin+'</em>'+description
+  }
+  layer.append(pin)
+ }
+ visibility(true)
+ picture.onerror=()=>{
+  layer.hidden=true
+  toggle.hidden=true
+  info.textContent='Зображення недоступне. Перевірте з’єднання. Структури можна повторити за списком.'
+  for(const [key] of items){
+   const [title,latin,description]=glossary[key]
+   const entry=document.createElement('p')
+   entry.innerHTML='<strong>'+title+'</strong><em lang="la">'+latin+'</em>'+description
+   info.append(entry)
+  }
+ }
+ toggle.hidden=false
+ picture.src=img.currentSrc||img.src
+ dialog.showModal()
+ dialog.scrollTop=0
+}
+function attach(parent,img,items,after){
+ if(!items||!img)return
+ const button=document.createElement('button')
+ button.type='button';button.className='pin-open'
+ button.textContent='Анатомічні позначки · '+items.length
+ button.setAttribute('aria-haspopup','dialog')
+ button.onclick=()=>launch(img,items)
+ if(after)after.after(button)
+ else parent.prepend(button)
+}
+for(const [id,items] of Object.entries(skeletons)){
+ const el=document.getElementById(id)
+ if(el)attach(el.querySelector('.info'),el.querySelector('.photo img'),items,el.querySelector('.info i'))
+}
+function update(){
+ for(const zoom of document.querySelectorAll('.organPhoto:not([data-checked])')){
+  const img=zoom.querySelector('img')
+  if(!img)continue
+  zoom.dataset.checked='1'
+  attach(zoom.parentNode,img,points[img.getAttribute('src')],zoom)
+ }
+}
+for(const id of ['organList','ency-text']){
+ const target=document.getElementById(id)
+ if(target)new MutationObserver(update).observe(target,{childList:true,subtree:true})
+}
+update()
+})()
