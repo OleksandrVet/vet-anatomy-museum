@@ -151,6 +151,104 @@ const specimen=(()=>{
   ink.restore()
  }
  const sky='#53d6ff',rose='#ff534b',amber='#ffd064'
+ const detail=new Image()
+ if(!heart){
+  detail.onload=()=>{if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',refresh);else refresh()}
+  detail.src='micro-motion.png'
+ }
+ function closeUp(n,k,u){
+  const g=ink,cyan='#54ecff',gold='#ffce4a'
+  const plate=i=>g.drawImage(detail,i%2?630:2,i>1?630:2,622,622,0,0,400,400)
+  function call(x,y,text,X,Y){
+   g.lineWidth=1.6;g.strokeStyle='#ffedbb';g.beginPath();g.moveTo(x,y-4);g.lineTo(X,Y);g.stroke()
+   dot(X,Y,4,gold);badge(x,y,text)
+  }
+  function stream(points,col){
+   g.save();g.shadowColor='#071516';g.shadowBlur=5
+   flow(points,u*2,col,5)
+   const [x,y]=points.at(-1),[a,b]=points.at(-2)
+   g.translate(x,y);g.rotate(Math.atan2(y-b,x-a))
+   g.beginPath();g.moveTo(-12,-8);g.lineTo(2,0);g.lineTo(-12,8)
+   g.lineWidth=4;g.strokeStyle=col;g.stroke();g.restore()
+  }
+  if(n===2){
+   plate(k?1:0)
+   if(!k){
+    stream([[145,209],[149,248],[161,300],[229,296],[277,299],[328,339],[372,374]],cyan)
+    stream([[269,167],[303,178],[321,200],[300,250],[278,295]],cyan)
+    call(123,38,'Капіляри клубочка',191,121)
+    call(320,73,'Капсула',354,138)
+    call(113,364,'Первинна сеча',211,301)
+   }else{
+    const col=k===1?cyan:gold
+    for(const x of [88,198,309]){
+     const path=[[x,270],[x+4,229],[x,191],[x-3,154],[x,113]]
+     stream(k===1?path:path.reverse(),col)
+    }
+    badge(200,41,'Кров у капілярі')
+    badge(200,319,'Просвіт канальця')
+    badge(200,385,k===1?'Глюкоза повертається у кров':'Речовина переходить у сечу')
+   }
+   return
+  }
+  plate(2)
+  const t=k+u, growth=smooth(t),release=smooth((t-1.1)/.67)
+  const X=281,Y=120
+  function contour(r,h,fold){
+   g.beginPath()
+   for(let j=0;j<=120;j++){
+    const a=j*Math.PI/60,m=1+fold*(Math.sin(a*11)+.4*Math.sin(17*a))
+    g.lineTo(X+r*m*Math.cos(a),Y+h*m*Math.sin(a))
+   }
+   g.closePath()
+  }
+  // Model the antrum, then the inward folding of the follicular wall.
+  const collapse=smooth((t-1.48)/.52)
+  const radius=42+43*growth-55*collapse
+  const inner=radius*.88
+  g.save()
+  contour(91,82,.01);g.clip()
+  if(t<1||t>1.48){
+   const wall=g.createRadialGradient(X,Y,radius*.77,X,Y,94)
+   wall.addColorStop(0,'#782538');wall.addColorStop(.52,'#da8779');wall.addColorStop(1,'#a4454a')
+   g.globalAlpha=.58*(1-growth+collapse);g.fillStyle=wall;g.fillRect(185,26,200,185)
+   for(let j=0;j<140;j++){
+    const a=j*2.4,r=radius+(91-radius)*((j*47)%139)/139
+    dot(X+r*Math.cos(a),Y+r*.89*Math.sin(a),1+j%3,'#d37e72')
+   }
+   g.globalAlpha=1
+  }
+  contour(radius,inner,.09*collapse);g.clip()
+  const fluid=g.createRadialGradient(X-8,Y+20,2,X,Y,radius)
+  fluid.addColorStop(0,'#ffccac');fluid.addColorStop(1,'#823449')
+  g.fillStyle=fluid;g.globalAlpha=.79*(1-growth+collapse);g.fillRect(184,28,200,200)
+  g.restore()
+  if(k===1){
+   const w=20*Math.sin(Math.PI*smooth((u-.03)/.94))
+   g.save();g.beginPath();g.moveTo(326-w,18);g.lineTo(326+w,18);g.lineTo(307+w,67);g.lineTo(307-w,67);g.closePath()
+   g.fillStyle='#062020';g.fill();g.restore()
+   for(let i=0;i<10;i++){
+    const q=(release*1.5+i/10)%1
+    dot(311+q*(27+i*2),64-q*41,Math.max(.01,w*.17),'#ffcb9e')
+   }
+  }
+  if(k<2){
+   const x=268-26*growth+86*release+21*smooth((release-.86)/.14),y=133+28*growth-139*release
+   g.save();g.translate(x,y);g.rotate(release*1.2)
+   for(let j=0;j<34;j++)dot((16+j%3)*Math.cos(j*2.4),(16+j%3)*Math.sin(j*2.4),3.5,'#f5bc87')
+   g.fillStyle='#fff5d6';g.beginPath();g.arc(0,0,13,0,7);g.fill()
+   dot(0,0,12,'#f08846');dot(3,-2,5,'#8f354b');g.restore()
+   call(105,205,'Ооцит',x-15,y+4)
+   if(!k)call(127,40,'Фолікул',X-radius*.7,Y-inner*.64)
+   else call(138,38,'Місце розриву',317,42)
+  }else{
+   // Luteal tissue replaces the collapsed follicle from the periphery.
+   g.save()
+   g.globalAlpha=smooth(u*1.35);plate(3);g.restore()
+   call(126,39,'Жовте тіло',260,73)
+  }
+  badge(200,374,['Ріст фолікула','Вихід ооцита','Утворення жовтого тіла'][k])
+ }
  function draw(n,t){
   const k=Math.floor(t),u=t-k
   const zoom=heart&&document.querySelector('#zoom').getAttribute('aria-pressed')==='true'
@@ -163,6 +261,7 @@ const specimen=(()=>{
   ink.setTransform(2,0,0,2,0,0)
   ink.fillStyle='#071816';ink.fillRect(0,0,400,400)
   ink.save()
+  if(n===2||n===3){closeUp(n,k,u);ink.restore();return}
   if(zoom){ink.translate(-146,-108);ink.scale(1.8,1.8)}
   if(project&&!gl.isContextLost())project(n,n===4?systole:n===1?x:volume,n===4?open:pinch,smooth(t-1)-smooth((t-2)/2),t)
   else{
@@ -194,27 +293,6 @@ const specimen=(()=>{
     const X=400*x-76,Y=197+s*(102-39*pinch)
     ink.strokeStyle=amber;ink.lineWidth=3;ink.beginPath();ink.moveTo(X-7,Y+s*8);ink.lineTo(X,Y);ink.lineTo(X+7,Y+s*8);ink.stroke()
    }
-  }else if(n===2){
-   const X=[145,118,177][k],Y=[51,186,133][k]
-   ink.strokeStyle=amber;ink.lineWidth=2;ink.beginPath();ink.arc(X,Y,16,0,7);ink.stroke()
-   ink.beginPath();ink.moveTo(X+16,Y);ink.lineTo(303,120);ink.stroke()
-   ink.save()
-   ink.beginPath();ink.arc(298,185,96,0,7);ink.stroke();ink.clip()
-   ink.fillStyle='#182928';ink.fillRect(198,86,200,200)
-   ink.drawImage(old,k===0?0:2*(k===1?103:206),122,388,440,199,92,198,189)
-   ink.restore()
-  }else{
-   if(k===1){
-    const f=smooth(u)
-    for(let i=0;i<15;i++)dot(280+f*89+13*Math.cos(i*2.51),209-164*f+13*Math.sin(i*2.51),4,'#ffa790')
-    dot(280+f*89,209-164*f,13,amber)
-   }
-   if(k===2){
-    const r=4+61*smooth(u)
-    ink.save();ink.beginPath();for(let j=0;j<=80;j++){const a=j*Math.PI/40,h=r*(1+.05*Math.cos(9*a));ink.lineTo(277+h*Math.cos(a),161+h*Math.sin(a))}ink.closePath();ink.clip()
-    ink.drawImage(image,706,903,156,154,277-r,161-r,2*r,2*r)
-    ink.restore()
-   }
   }
   ink.restore()
   if(labels){
@@ -222,8 +300,6 @@ const specimen=(()=>{
     badge(90,zoom?81:67,'Тристулковий');badge(312,zoom?81:67,'Мітральний')
    }else if(n===0)badge(200,377,['Вдих','Рівновага тисків','Видих'][k])
    else if(n===1){badge(200,71,'Перистальтична хвиля →');badge(400*x,321,'Хімус')}
-   else if(n===2){badge(303,68,'Нефрон · схема');badge(204,369,['Фільтрація','Реабсорбція','Секреція'][k])}
-   else badge(200,373,['Ріст фолікула','Вихід ооцита','Жовте тіло'][k])
   }
  }
  function refresh(){if(heart)paint();else if(video)render()}
@@ -232,12 +308,15 @@ const specimen=(()=>{
  image.onerror=()=>{switcher.hidden=true}
  image.src=heart?'heart-section.png':'systems.png'
  return (n,t,active)=>{
-  const show=natural&&ready&&active
+  const loaded=(n===2||n===3)?detail.complete&&detail.naturalWidth>0:ready
+  const show=natural&&loaded&&active
   old.style.display=show?'none':''
-  out.hidden=!show;switcher.hidden=!ready||!active
+  out.hidden=!show;switcher.hidden=!loaded||!active
   switcher.textContent=show?'Схема':'Реалістичний вигляд'
   info.hidden=!show
   info.textContent=['Блакитні частинки показують рух повітря.','Звуження позаду хімусу просуває його вперед.','Збільшено окремі процеси в нефроні.','Зміни одного фолікула показано умовно.','Кольорові траєкторії показують напрямок кровотоку умовно.'][n]
+  if(show&&n===2)info.textContent=['Фільтрація · з крові в порожнину капсули','Реабсорбція · з канальця у кров','Секреція · з крові в каналець'][Math.floor(t)]
+  if(show&&n===3)info.textContent=['Рідина накопичується всередині фолікула','Ооцит виходить через розрив стінки','Клітини стінки утворюють жовте тіло'][Math.floor(t)]
   if(show)draw(n,t)
  }
 })()
