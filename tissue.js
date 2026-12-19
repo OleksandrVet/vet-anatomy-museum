@@ -4,16 +4,13 @@ const specimen=(()=>{
  const out=document.createElement('canvas'),ink=out.getContext('2d')
  out.width=out.height=800;out.id='tissue'
  out.setAttribute('aria-label','Анімована реконструкція органа')
- const old=document.querySelector(heart?'figure svg':'#study canvas')
- old.before(out)
- const switcher=document.createElement('button')
- switcher.id='styleSwitch';switcher.textContent='Схема'
- switcher.setAttribute('aria-label','Перемкнути реконструкцію та схему')
- out.before(switcher)
+ out.hidden=true
+ if(heart)document.querySelector('figure').append(out)
+ else document.querySelector('#stats').before(out)
  const info=document.createElement('div')
  info.className='tissueInfo'
  document.querySelector('#graph').before(info)
- let natural=true,ready=false
+ let ready=false
  const image=new Image()
  const layer=document.createElement('canvas')
  layer.width=layer.height=800
@@ -429,17 +426,18 @@ const specimen=(()=>{
   }
  }
  function refresh(){if(heart)paint();else if(video)render()}
- switcher.onclick=()=>{natural=!natural;refresh();if(!heart&&video)render()}
  image.onload=()=>{ready=true;if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',refresh);else refresh()}
- image.onerror=()=>{switcher.hidden=true}
  image.src='organ-atlas.png'
  return (n,t,active)=>{
   const loaded=n===3?ovary.naturalWidth:n===2?detail.naturalWidth&&ready:n===1&&absorbing?villus.naturalWidth:ready
-  const show=(natural||(n===2&&renalOverview||n===1&&absorbing))&&loaded&&active
-  old.style.display=show?'none':''
-  out.hidden=!show;switcher.hidden=!loaded||!active||(n===2&&renalOverview||n===1&&absorbing)
-  switcher.textContent=show?'Схема':'Атлас'
-  info.hidden=!show
+  const show=loaded&&active
+  out.hidden=!show
+  info.hidden=!active
+  if(!show){
+   const asset=n===3?ovary:n===2&&!detail.naturalWidth?detail:n===1&&absorbing?villus:image
+   info.textContent=asset.complete?'Не вдалося завантажити анімацію. Оновіть сторінку.':'Завантаження анімації…'
+   return
+  }
   info.textContent=['Блакитні частинки показують рух повітря.','Звуження позаду хімусу просуває його вперед.','Збільшено окремі процеси в нефроні.','Зміни одного фолікула показано умовно.','Кольорові траєкторії показують напрямок кровотоку умовно.'][n]
   if(show&&n===2)info.textContent=['Фільтрація · з крові в порожнину капсули','Реабсорбція · з канальця у кров','Секреція · з крові в каналець'][Math.floor(t)]
   if(show&&n===0)info.textContent=['Трахея → бронхи → бронхіоли → альвеоли','Світлі грона на кінцях бронхіол — альвеоли','Повітря виходить із легень до трахеї'][Math.floor(t)]

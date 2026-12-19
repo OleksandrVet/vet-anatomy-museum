@@ -36,7 +36,7 @@
 <div id="detail" hidden>
 <div id="views"><button id="anatomy">Будова</button><button id="film">▶ Анімація</button></div>
 <div id="gutViews" hidden style="display:flex;gap:5px;margin-bottom:8px;font-size:14px"><button style="flex:1" id="movement">Перистальтика</button><button style="flex:1" id="absorb">Всмоктування</button></div><div id="renalViews" hidden style="display:flex;gap:6px;margin-bottom:8px"><button style="flex:1" id="whole">Нирка</button><button style="flex:1" id="micro">Нефрон</button></div><article id="study">
-<div><div id="plate" class="photo"></div><canvas width="800" height="720" hidden></canvas><div id="stats" hidden><canvas id="graph" width="800" height="216" style="width:100%;display:block;border-radius:12px;margin:6px auto;max-width:510px" aria-label="Відносні зміни за етапами"></canvas></div></div>
+<div><div id="plate" class="photo"></div><div id="stats" hidden><canvas id="graph" width="800" height="216" style="width:100%;display:block;border-radius:12px;margin:6px auto;max-width:510px" aria-label="Відносні зміни за етапами"></canvas></div></div>
 <div>
 <div class="row" id="browse"><button id="prev" aria-label="Назад">←</button><span id="count"></span><button id="next" aria-label="Далі">→</button></div>
 <div id="controls" hidden>
@@ -48,8 +48,6 @@
 <style>
 #tissue{width:100%;height:auto;display:block;aspect-ratio:1;max-width:560px;margin:auto;border-radius:16px}
 figure.big #tissue{width:min(100vw,95dvh);max-width:none}
-#styleSwitch{display:block;margin:4px auto;font-size:14px;min-height:36px}
-figure #styleSwitch{position:absolute;left:7px;right:auto;top:auto;bottom:5px;font-size:12px}
 .tissueInfo{text-align:center;font-size:13px;color:#c6dbd6;margin:4px auto}
 </style>
 <script src="lab.js"></script><script src="tissue.js"></script><script>
@@ -84,7 +82,7 @@ const data=[
 ['Овуляція','Після піку лютеїнізувального гормону (ЛГ) стінка зрілого фолікула розривається. Ооцит виходить з оточенням із клітин.'],
 ['Формування жовтого тіла','Стінка фолікула спадається. Його клітини перебудовуються й утворюють жовте тіло, яке секретує прогестерон.']]]
 ]
-const $=s=>document.querySelector(s), canvas=$('#study canvas:not(#tissue)'), c=canvas.getContext('2d')
+const $=s=>document.querySelector(s)
 const position=i=>(i%2*100)+'% '+(i>1?100:0)+'%'
 ;[['heart','Серцево-судинна','Серце','Серцевий цикл'],...data].forEach(([key,sys,name,topic],i)=>{
  const a=document.createElement('a')
@@ -174,9 +172,9 @@ function mode(v){
  $('#graph').hidden=renalOverview||absorbing
  video=v;running=v;ms=0
  $('#plate').hidden=$('#browse').hidden=v
- $('#stats').hidden=canvas.hidden=$('#controls').hidden=!v
+ $('#stats').hidden=$('#controls').hidden=!v
  $('#film').setAttribute('aria-pressed',v);$('#anatomy').setAttribute('aria-pressed',!v)
- $('#hint').textContent=v?'Умовна схема · 7 с на етап при 1×. Натисніть номер, щоб зупинити показ.':'Навчальна реконструкція · Оберіть позначку'
+ $('#hint').textContent=v?'Анімація · 7 с на етап при 1×. Натисніть номер, щоб зупинити показ.':'Навчальна реконструкція · Оберіть позначку'
  select(0);if(v){$('#hint').textContent=absorbing?'Блакитним показано шлях до крові, золотим — шлях жирів до лімфи.':renalOverview?'Нирка свині · Оберіть «Нефрон» для детального перегляду.':'Криві у відносних одиницях за етапами. Ведіть пальцем по графіку для покадрового перегляду.';render()}
 }
 $('#film').onclick=()=>organ===2?renalMode(true):organ===1?gutMode(false):mode(true);$('#anatomy').onclick=()=>mode(false)
@@ -185,27 +183,12 @@ $('#play').onclick=()=>{running=!running;render()}
 $('#reset').onclick=()=>mode(true)
 $('#clock').oninput=e=>{running=false;ms=+e.target.value;render()}
 const gold='#ffda92',red='#dc7768',blue='#79e7ea'
-function oval(x,y,w,h,color){
- c.beginPath();c.ellipse(x,y,w,h,0,0,Math.PI*2);c.fillStyle=color;c.fill()
-}
-function line(path,color,width){
- c.strokeStyle=color;c.lineWidth=width;c.stroke(new Path2D(path))
-}
-function label(x,y,str,col=gold){
- c.fillStyle=col;c.font='17px system-ui';c.textAlign='center';c.fillText(str,x,y)
-}
-function arrow(x,y,angle,col=blue){
- c.save();c.translate(x,y);c.rotate(angle)
- line('M-15 0H12M3 -8L12 0L3 8',col,4);c.restore()
-}
 function render(){
- const t=ms/7000,k=Math.floor(t),u=t-k,f=(1-Math.cos(Math.PI*u))/2
+ const t=ms/7000,k=Math.floor(t)
  if(index!==k)select(k)
  $('#clock').value=ms;$('#play').textContent=running?'Пауза':'Пуск'
- c.setTransform(2,0,0,2,0,0);c.lineCap='round';c.lineJoin='round'
- c.fillStyle='#0e2b29';c.fillRect(0,0,400,360)
- label(200,28,data[organ][3])
- if(!absorbing&&!renalOverview)drawLab(t,k,u,f);specimen(organ,t,true)
+ if(!absorbing&&!renalOverview)drawLab(t)
+ specimen(organ,t,true)
 }
 function frame(now){
  if(running&&!document.hidden&&now-last<32){requestAnimationFrame(frame);return}if(running&&!document.hidden){ms=(ms+Math.min(100,now-last)*Number($('#speed').value))%21000;render()}
