@@ -153,10 +153,12 @@ const specimen=(()=>{
  }
  const sky='#53d6ff',rose='#ff534b',amber='#ffd064'
  const ovary=new Image()
+ const villus=new Image()
  const detail=new Image()
  if(!heart){
   detail.onload=()=>{if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',refresh);else refresh()}
-  ovary.onload=detail.onload
+  villus.onload=ovary.onload=detail.onload
+  villus.src="villus.png"
   ovary.src='ovary-atlas.png'
   detail.src='micro-motion.png'
  }
@@ -175,20 +177,57 @@ const specimen=(()=>{
    g.beginPath();g.moveTo(-12,-8);g.lineTo(2,0);g.lineTo(-12,8)
    g.lineWidth=4;g.strokeStyle=col;g.stroke();g.restore()
   }
+  if(n===1){
+   g.drawImage(villus,0,0,400,400)
+   badge(201,20,'Просвіт кишки')
+   if(k===0){
+    stream([[27,145],[79,145],[116,145],[142,145],[160,145],[143,174],[141,213],[164,236]],cyan)
+    call(320,92,'Ентероцит',260,128)
+    call(102,295,'Капіляр',141,260)
+   }else if(k===1){
+    stream([[366,170],[322,170],[283,170],[259,170]],gold)
+    for(let i=0;i<5;i++)dot(262+7*Math.cos(i*2.51),173+7*Math.sin(i*2.51),3+smooth(u)*2,gold)
+    call(110,96,'Ентероцит',261,156)
+    call(311,264,'Хіломікрон',260,182)
+   }else{
+    stream([[260,170],[238,171],[210,170],[192,182],[192,240],[192,295],[192,348]],gold)
+    call(106,300,'Лімфа',193,276)
+    call(308,104,'Хіломікрон',246,170)
+   }
+   badge(200,385,['Глюкоза й амінокислоти → кров','Утворення хіломікронів','Хіломікрони → лімфа'][k])
+   return
+  }
   if(n===2&&renalOverview){
    g.drawImage(image,0,587,625,667,14,5,365,390)
-   const paths=[
-    [[194,98],[197,125],[199,149],[208,182]],
-    [[157,137],[182,154],[194,170],[208,182]],
-    [[151,175],[182,178],[208,182]],
-    [[164,234],[188,207],[208,182]],
-    [[217,266],[201,226],[203,203],[208,182]]
-   ]
-   const routes=k===0?paths:k===1?[[[208,182],[230,190],[249,211],[265,241]]]:[[[265,241],[272,278],[274,316],[275,350],[275,388]]]
-   for(const path of routes)stream(path,'#00cde5')
-   if(k===0)call(91,49,'Мала чашечка',193,103)
-   if(k===1)call(105,292,'Ниркова миска',218,192)
-   if(k===2)call(325,245,'Сечовід',274,320)
+   // Keep the overview and the magnified view in the same coordinate frame.
+   const source=k===0?[112,65]:k===1?[83,189]:[228,194]
+   const [x,y]=source
+   const r=58+3*Math.sin(u*12.566)
+   g.strokeStyle='#ffe7a5';g.lineWidth=1.6
+   g.beginPath();g.arc(x,y,10,0,7);g.stroke()
+   g.beginPath();g.moveTo(x+8,y-5);g.lineTo(316,76);g.stroke()
+   g.save();g.beginPath();g.arc(321,74,r,0,7);g.clip()
+   if(k===0)g.drawImage(detail,4,4,617,617,321-r,74-r,2*r,2*r)
+   else if(k===1)g.drawImage(detail,635,0,610,610,321-r,74-r,2*r,2*r)
+   else g.drawImage(image,279,841,187,187,321-r,74-r,2*r,2*r)
+   g.restore();g.stroke()
+   if(k===0){
+    stream([[355,149],[323,152],[289,159],[259,160],[239,149]],'#ff7772')
+    stream([[313,76],[323,98],[344,106],[359,118]],cyan)
+    call(112,325,'Кіркова речовина',61,246)
+    badge(183,26,'Клубочок')
+   }else if(k===1){
+    for(const X of [298,343])stream(X===298?[[X,97],[X,75],[X,50]]:[[X,50],[X,75],[X,97]],X===298?cyan:gold)
+    badge(173,26,'Каналець')
+    call(90,322,'Піраміда',152,270)
+    for(const path of [[[112,127],[147,143],[179,156],[205,183]],[[92,176],[145,175],[182,178],[205,183]],[[101,246],[152,225],[178,212],[206,190]]])stream(path,gold)
+   }else{
+    stream([[293,62],[319,71],[338,88],[350,109]],gold)
+    stream([[208,182],[230,190],[249,211],[265,241],[272,278],[274,316],[275,350],[275,388]],gold)
+    call(116,288,'Ниркова миска',218,192)
+    call(337,289,'Сечовід',274,319)
+    badge(160,26,'Відтік сечі')
+   }
    return
   }
   if(n===2){
@@ -269,6 +308,74 @@ const specimen=(()=>{
   }
   badge(200,374,['Ріст фолікула','Вихід ооцита','Утворення жовтого тіла'][k])
  }
+ function airTree(k,u,volume){
+  // Branch coordinates on the atlas plate, projected with the breathing surface.
+  function point(x,y){
+   if(!project||gl.isContextLost())return [400*x/627,400*y/584]
+   let a=x/627,b=y/584
+   const w=Math.max(0,Math.min(1,(b-.18)/.54))
+   const z=(.088+.059*volume)*Math.exp(-(((a-(a<.5?.253:.756))/.208)**2+((b-.55)/.36)**2))
+   const scale=400/(1-.28*z)
+   return [200+scale*(a-.5)*(1+w*w*(3-2*w)*(.125*volume-.087)),200+scale*(b-.5+Math.max(0,b-.24)*(.158*volume-.132))]
+  }
+  const tracks=[
+   [[314,16],[314,90],[314,150],[313,203]],
+   [[313,203],[272,237],[229,282],[193,340],[163,375]],
+   [[313,203],[357,236],[397,286],[421,327],[453,370]],
+   [[272,237],[252,203],[225,163],[188,137]],
+   [[357,236],[381,200],[403,163],[451,137]],
+   [[272,237],[221,242],[171,233],[119,221]],
+   [[357,236],[414,239],[458,225],[508,211]],
+   [[229,282],[175,278],[125,268],[86,285]],
+   [[397,286],[446,287],[480,302],[524,292]],
+   [[193,340],[158,350],[113,373],[68,395]],
+   [[421,327],[467,339],[514,373],[554,394]],
+   [[163,375],[140,401],[117,446],[92,480]],
+   [[163,375],[152,421],[154,458],[146,494]],
+   [[453,370],[489,412],[501,449],[536,480]],
+   [[453,370],[446,413],[448,444],[436,488]]
+  ]
+  const tips=[]
+  for(const [i,branch] of tracks.entries()){
+   if(i<3)continue
+   const [x,y]=branch.at(-1),[a,b]=branch.at(-2)
+   for(const sign of [-1,1]){
+    const end=[x+.37*(x-a)+sign*.27*(y-b),y+.37*(y-b)-sign*.27*(x-a)]
+    tips.push([[x,y],end])
+   }
+  }
+  const progress=k===0?smooth(u):k===1?1:1-smooth(u)
+  ;[...tracks,...tips].forEach((branch,i)=>{
+   const nodes=branch.map(v=>point(...v))
+   const start=i===0?0:i<3?.19:i<9?.34:i<11?.47:i<15?.57:.76
+   const level=Math.min(1,Math.max(0,(progress-start)/(i===0?.19:i<3?.38:i<15?.24:.15)))
+   ink.save()
+   ink.beginPath();nodes.forEach(([x,y])=>ink.lineTo(x,y))
+   ink.lineWidth=i===0?12:i<3?9:i<15?5:2.4
+   ink.strokeStyle='rgba(3,52,80,'+(.15+.59*level)+')';ink.stroke()
+   ink.lineWidth*=.48;ink.strokeStyle='rgba(68,230,255,'+(.14+.68*level)+')';ink.stroke()
+   if(k!==1){
+    const count=i<3?6:i<15?4:2
+    for(let j=0;j<count;j++){
+     const q=((progress*3+j/count)%1)
+     if(q>level)continue
+     const p=q*(nodes.length-1),h=Math.floor(p),r=p-h
+     const [x,y]=nodes[h],[X,Y]=nodes[h+1]
+     dot(x+(X-x)*r,y+(Y-y)*r,i<3?4:i<15?3:2,'#79faff')
+    }
+   }
+   if(i>=15){
+    const [x,y]=nodes.at(-1)
+    for(let j=0;j<4;j++){
+     ink.beginPath();ink.arc(x+3*Math.cos(1.57*j),y+3*Math.sin(1.57*j),2+level*1.65,0,7)
+     ink.fillStyle=level>.4?'#9ef6ffee':'#ffcfacaa';ink.fill()
+     ink.lineWidth=.7;ink.strokeStyle='#124953';ink.stroke()
+    }
+   }
+   ink.restore()
+  })
+  badge(82,32,k===0?'Вдих ↓':k===1?'Потік = 0':'Видих ↑')
+ }
  function draw(n,t){
   const k=Math.floor(t),u=t-k
   const zoom=heart&&document.querySelector('#zoom').getAttribute('aria-pressed')==='true'
@@ -281,7 +388,7 @@ const specimen=(()=>{
   ink.setTransform(2,0,0,2,0,0)
   ink.fillStyle='#071816';ink.fillRect(0,0,400,400)
   ink.save()
-  if(n===2||n===3){closeUp(n,k,u);ink.restore();return}
+  if(n===2||n===3||(n===1&&absorbing)){closeUp(n,k,u);ink.restore();return}
   if(zoom){ink.translate(-132,-180);ink.scale(1.8,1.8)}
   if(project&&!gl.isContextLost())project(n,n===4?systole:n===1?x:volume,n===4?open:pinch,smooth(t-1)-smooth((t-2)/2),t)
   else{
@@ -297,10 +404,7 @@ const specimen=(()=>{
     flow([[248,286],[226,235],[211,178],[169,128],[138,91],[159,56],[215,40]],u*2,rose)
    }
   }else if(n===0){
-   if(k!==1)for(const s of [-1,1]){
-    const p=[[201,17],[201,60],[201,135],[201+s*38,163],[201+s*64,206],[201+s*87,234+25*volume]]
-    flow(k?p.reverse():p,volume*(k?-2:2)+3,sky)
-   }
+   airTree(k,u,volume)
   }else if(n===1){
    ink.save();ink.translate(400*x,197)
    for(let i=0;i<160;i++){
@@ -330,15 +434,17 @@ const specimen=(()=>{
  image.onerror=()=>{switcher.hidden=true}
  image.src='organ-atlas.png'
  return (n,t,active)=>{
-  const loaded=n===3?ovary.naturalWidth:n===2&&!renalOverview?detail.naturalWidth:ready
-  const show=(natural||(n===2&&renalOverview))&&loaded&&active
+  const loaded=n===3?ovary.naturalWidth:n===2?detail.naturalWidth&&ready:n===1&&absorbing?villus.naturalWidth:ready
+  const show=(natural||(n===2&&renalOverview||n===1&&absorbing))&&loaded&&active
   old.style.display=show?'none':''
-  out.hidden=!show;switcher.hidden=!loaded||!active||(n===2&&renalOverview)
+  out.hidden=!show;switcher.hidden=!loaded||!active||(n===2&&renalOverview||n===1&&absorbing)
   switcher.textContent=show?'Схема':'Атлас'
   info.hidden=!show
   info.textContent=['Блакитні частинки показують рух повітря.','Звуження позаду хімусу просуває його вперед.','Збільшено окремі процеси в нефроні.','Зміни одного фолікула показано умовно.','Кольорові траєкторії показують напрямок кровотоку умовно.'][n]
   if(show&&n===2)info.textContent=['Фільтрація · з крові в порожнину капсули','Реабсорбція · з канальця у кров','Секреція · з крові в каналець'][Math.floor(t)]
-  if(show&&n===2&&renalOverview)info.textContent=['Сеча надходить із сосочків у чашечки','Із чашечок сеча збирається в мисці','Сеча рухається до сечового міхура'][Math.floor(t)]
+  if(show&&n===0)info.textContent=['Трахея → бронхи → бронхіоли → альвеоли','Світлі грона на кінцях бронхіол — альвеоли','Повітря виходить із легень до трахеї'][Math.floor(t)]
+  if(show&&n===1&&absorbing)info.textContent='Кишкова ворсинка у поздовжньому розрізі'
+  if(show&&n===2&&renalOverview)info.textContent=['Кров надходить до нирки · У капсулі утворюється фільтрат','У канальці відбувається обмін із кров’ю · У пірамідах сеча прямує до чашечок','Миска → сечовід → сечовий міхур'][Math.floor(t)]
   if(show&&n===3)info.textContent=['Рідина накопичується всередині фолікула','Ооцит виходить через розрив стінки','Клітини стінки утворюють жовте тіло'][Math.floor(t)]
   if(show)draw(n,t)
  }

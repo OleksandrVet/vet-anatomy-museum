@@ -35,7 +35,7 @@
 <div id="list"></div>
 <div id="detail" hidden>
 <div id="views"><button id="anatomy">Будова</button><button id="film">▶ Анімація</button></div>
-<div id="renalViews" hidden style="display:flex;gap:6px;margin-bottom:8px"><button style="flex:1" id="whole">Нирка</button><button style="flex:1" id="micro">Нефрон</button></div><article id="study">
+<div id="gutViews" hidden style="display:flex;gap:5px;margin-bottom:8px;font-size:14px"><button style="flex:1" id="movement">Перистальтика</button><button style="flex:1" id="absorb">Всмоктування</button></div><div id="renalViews" hidden style="display:flex;gap:6px;margin-bottom:8px"><button style="flex:1" id="whole">Нирка</button><button style="flex:1" id="micro">Нефрон</button></div><article id="study">
 <div><div id="plate" class="photo"></div><canvas width="800" height="720" hidden></canvas><div id="stats" hidden><canvas id="graph" width="800" height="216" style="width:100%;display:block;border-radius:12px;margin:6px auto;max-width:510px" aria-label="Відносні зміни за етапами"></canvas></div></div>
 <div>
 <div class="row" id="browse"><button id="prev" aria-label="Назад">←</button><span id="count"></span><button id="next" aria-label="Далі">→</button></div>
@@ -58,7 +58,7 @@ const data=[
 [50,15,'Трахея','Хрящові кільця підтримують просвіт трахеї, якою повітря проходить до бронхів.'],
 [59,36,'Головний бронх','Від місця поділу трахеї простежте бронх до легені. Його гілки розподіляють повітря між ділянками легені.'],
 [25,67,'Легенева тканина','У глибині тканини розташовані альвеоли. Через їхні тонкі стінки відбувається газообмін із кров’ю.']],
-[['Вдих','Діафрагма скорочується і зміщується каудально. Об’єм грудної порожнини збільшується, тиск в альвеолах падає, повітря надходить у легені.'],
+[['Вдих','Діафрагма скорочується. Тиск в альвеолах стає нижчим за атмосферний. Потік повітря ділиться між бронхами, проходить дрібнішими бронхіолами й досягає альвеол.'],
 ['Кінець вдиху','Тиск в альвеолах зрівнюється з атмосферним. Потік повітря на мить припиняється, а газообмін із кров’ю триває.'],
 ['Спокійний видих','Діафрагма розслаблюється. Завдяки еластичній тязі легень їхній об’єм зменшується, і повітря виходить.']]],
 ['gut','Травна','Тонка кишка','Перистальтика',[
@@ -94,10 +94,29 @@ const position=i=>(i%2*100)+'% '+(i>1?100:0)+'%'
 })
 let organ,points,steps,index,video,ms,running,last
 let renalOverview=false
+let absorbing=false
+const absorption=[
+ ['До кровоносних капілярів','Глюкоза й амінокислоти проходять крізь ентероцити ворсинки в капіляри. Ворітна вена переносить їх до печінки.'],
+ ['Переробка жирів','Довголанцюгові жирні кислоти та моноацилгліцероли надходять в ентероцит. Тут із них знову утворюються триацилгліцероли, які входять до складу хіломікронів.'],
+ ['До лімфатичного капіляра','Хіломікрони виходять з ентероцита та надходять до центрального лімфатичного капіляра ворсинки. З лімфою вони згодом потрапляють у венозну кров.']
+]
+function gutMode(on){
+ absorbing=on
+ steps=on?absorption:data[1][5]
+ $('#movement').setAttribute('aria-pressed',!on)
+ $('#absorb').setAttribute('aria-pressed',on)
+ Array.from($('#steps').children).forEach((b,i)=>{
+  b.textContent=(on?['Кров','Жири','Лімфа']:['Розтягнення','Скорочення','Рух'])[i]
+  b.setAttribute('aria-label',steps[i][0])
+ })
+ mode(true)
+}
+$('#movement').onclick=()=>gutMode(false)
+$('#absorb').onclick=()=>gutMode(true)
 const drainage=[
- ['Ниркові чашечки','У багатососочковій нирці свині сеча зі збірних проток через отвори на верхівках сосочків потрапляє в малі чашечки.'],
- ['Ниркова миска','Малі чашечки зливаються у великі. Вони спрямовують сечу до ниркової миски, яка переходить у сечовід.'],
- ['Сечовід','Хвилі скорочення гладеньких м’язів стінки сечоводу просувають сечу в сечовий міхур.']
+ ['Фільтрація крові','Кров надходить нирковою артерією. У кірковій речовині вода та малі молекули переходять із капілярів клубочка до капсули нефрона. Клітини крові залишаються в судинах.'],
+ ['Від фільтрату до сечі','Блакитна стрілка показує повернення речовин у кров, жовта — секрецію в каналець. Збірними протоками сеча проходить крізь піраміди й надходить до чашечок.'],
+ ['Відтік сечі','У свині малі ниркові чашечки зливаються у великі й ведуть до ниркової миски. Хвилі скорочення сечоводу просувають сечу до сечового міхура.']
 ]
 function renalMode(whole){
  renalOverview=whole
@@ -105,7 +124,7 @@ function renalMode(whole){
  $('#whole').setAttribute('aria-pressed',whole)
  $('#micro').setAttribute('aria-pressed',!whole)
  Array.from($('#steps').children).forEach((b,i)=>{
-  b.textContent=(whole?['Чашечки','Миска','Сечовід']:['Фільтрація','Реабсорбція','Секреція'])[i]
+  b.textContent=(whole?['Фільтрація','Канальці','Відтік']:['Фільтрація','Реабсорбція','Секреція'])[i]
   b.setAttribute('aria-label',steps[i][0])
  })
  mode(true)
@@ -113,6 +132,7 @@ function renalMode(whole){
 $('#whole').onclick=()=>renalMode(true)
 $('#micro').onclick=()=>renalMode(false)
 function route(){
+ absorbing=false
  renalOverview=false
  organ=data.findIndex(d=>'#'+d[0]===location.hash)
  running=false
@@ -149,16 +169,17 @@ function select(i){
 }
 function mode(v){
  if(!v)specimen(organ,0,false)
+ $('#gutViews').hidden=organ!==1||!v
  $('#renalViews').hidden=organ!==2||!v
- $('#graph').hidden=renalOverview
+ $('#graph').hidden=renalOverview||absorbing
  video=v;running=v;ms=0
  $('#plate').hidden=$('#browse').hidden=v
  $('#stats').hidden=canvas.hidden=$('#controls').hidden=!v
  $('#film').setAttribute('aria-pressed',v);$('#anatomy').setAttribute('aria-pressed',!v)
  $('#hint').textContent=v?'Умовна схема · 7 с на етап при 1×. Натисніть номер, щоб зупинити показ.':'Навчальна реконструкція · Оберіть позначку'
- select(0);if(v){$('#hint').textContent=renalOverview?'Нирка свині · Відтік сечі. Оберіть «Нефрон», щоб побачити утворення сечі.':'Криві у відносних одиницях за етапами. Ведіть пальцем по графіку для покадрового перегляду.';render()}
+ select(0);if(v){$('#hint').textContent=absorbing?'Блакитним показано шлях до крові, золотим — шлях жирів до лімфи.':renalOverview?'Нирка свині · Оберіть «Нефрон» для детального перегляду.':'Криві у відносних одиницях за етапами. Ведіть пальцем по графіку для покадрового перегляду.';render()}
 }
-$('#film').onclick=()=>organ===2?renalMode(true):mode(true);$('#anatomy').onclick=()=>mode(false)
+$('#film').onclick=()=>organ===2?renalMode(true):organ===1?gutMode(false):mode(true);$('#anatomy').onclick=()=>mode(false)
 $('#prev').onclick=()=>select(index-1);$('#next').onclick=()=>select(index+1)
 $('#play').onclick=()=>{running=!running;render()}
 $('#reset').onclick=()=>mode(true)
@@ -184,7 +205,7 @@ function render(){
  c.setTransform(2,0,0,2,0,0);c.lineCap='round';c.lineJoin='round'
  c.fillStyle='#0e2b29';c.fillRect(0,0,400,360)
  label(200,28,data[organ][3])
- drawLab(t,k,u,f);specimen(organ,t,true)
+ if(!absorbing&&!renalOverview)drawLab(t,k,u,f);specimen(organ,t,true)
 }
 function frame(now){
  if(running&&!document.hidden&&now-last<32){requestAnimationFrame(frame);return}if(running&&!document.hidden){ms=(ms+Math.min(100,now-last)*Number($('#speed').value))%21000;render()}
