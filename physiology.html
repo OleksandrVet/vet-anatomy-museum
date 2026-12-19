@@ -35,7 +35,7 @@
 <div id="list"></div>
 <div id="detail" hidden>
 <div id="views"><button id="anatomy">Будова</button><button id="film">▶ Анімація</button></div>
-<article id="study">
+<div id="renalViews" hidden style="display:flex;gap:6px;margin-bottom:8px"><button style="flex:1" id="whole">Нирка</button><button style="flex:1" id="micro">Нефрон</button></div><article id="study">
 <div><div id="plate" class="photo"></div><canvas width="800" height="720" hidden></canvas><div id="stats" hidden><canvas id="graph" width="800" height="216" style="width:100%;display:block;border-radius:12px;margin:6px auto;max-width:510px" aria-label="Відносні зміни за етапами"></canvas></div></div>
 <div>
 <div class="row" id="browse"><button id="prev" aria-label="Назад">←</button><span id="count"></span><button id="next" aria-label="Далі">→</button></div>
@@ -93,7 +93,27 @@ const position=i=>(i%2*100)+'% '+(i>1?100:0)+'%'
  $('#list').append(a)
 })
 let organ,points,steps,index,video,ms,running,last
+let renalOverview=false
+const drainage=[
+ ['Ниркові чашечки','У багатососочковій нирці свині сеча зі збірних проток через отвори на верхівках сосочків потрапляє в малі чашечки.'],
+ ['Ниркова миска','Малі чашечки зливаються у великі. Вони спрямовують сечу до ниркової миски, яка переходить у сечовід.'],
+ ['Сечовід','Хвилі скорочення гладеньких м’язів стінки сечоводу просувають сечу в сечовий міхур.']
+]
+function renalMode(whole){
+ renalOverview=whole
+ steps=whole?drainage:data[2][5]
+ $('#whole').setAttribute('aria-pressed',whole)
+ $('#micro').setAttribute('aria-pressed',!whole)
+ Array.from($('#steps').children).forEach((b,i)=>{
+  b.textContent=(whole?['Чашечки','Миска','Сечовід']:['Фільтрація','Реабсорбція','Секреція'])[i]
+  b.setAttribute('aria-label',steps[i][0])
+ })
+ mode(true)
+}
+$('#whole').onclick=()=>renalMode(true)
+$('#micro').onclick=()=>renalMode(false)
 function route(){
+ renalOverview=false
  organ=data.findIndex(d=>'#'+d[0]===location.hash)
  running=false
  const home=organ<0
@@ -129,14 +149,16 @@ function select(i){
 }
 function mode(v){
  if(!v)specimen(organ,0,false)
+ $('#renalViews').hidden=organ!==2||!v
+ $('#graph').hidden=renalOverview
  video=v;running=v;ms=0
  $('#plate').hidden=$('#browse').hidden=v
  $('#stats').hidden=canvas.hidden=$('#controls').hidden=!v
  $('#film').setAttribute('aria-pressed',v);$('#anatomy').setAttribute('aria-pressed',!v)
  $('#hint').textContent=v?'Умовна схема · 7 с на етап при 1×. Натисніть номер, щоб зупинити показ.':'Навчальна реконструкція · Оберіть позначку'
- select(0);if(v){$('#hint').textContent='Криві у відносних одиницях за етапами. Ведіть пальцем по графіку для покадрового перегляду.';render()}
+ select(0);if(v){$('#hint').textContent=renalOverview?'Нирка свині · Відтік сечі. Оберіть «Нефрон», щоб побачити утворення сечі.':'Криві у відносних одиницях за етапами. Ведіть пальцем по графіку для покадрового перегляду.';render()}
 }
-$('#film').onclick=()=>mode(true);$('#anatomy').onclick=()=>mode(false)
+$('#film').onclick=()=>organ===2?renalMode(true):mode(true);$('#anatomy').onclick=()=>mode(false)
 $('#prev').onclick=()=>select(index-1);$('#next').onclick=()=>select(index+1)
 $('#play').onclick=()=>{running=!running;render()}
 $('#reset').onclick=()=>mode(true)
