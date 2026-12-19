@@ -285,8 +285,11 @@ body:has(#microscope[open]){overflow:hidden}
 #microscope header,.hlTools,.hlNav{display:flex;gap:6px;justify-content:space-between;align-items:center}
 #microscope header{position:sticky;top:0;background:#0e2826;color:var(--gold);font:22px Georgia,serif;z-index:3;padding:4px 14px;border-bottom:1px solid var(--line)}
 .hlBody{padding:clamp(8px,2vw,20px)}
-#microscope button,#microscope select{min-height:42px;min-width:0;font:inherit;background:#17433b;color:white;border:1px solid #8eaa9677;padding:6px 10px;border-radius:10px}
-#microscope select{display:block;width:100%;margin:0 0 6px;white-space:normal}
+#microscope button,#microscope .hlChoice{min-height:42px;min-width:0;font:inherit;background:#17433b;color:white;border:1px solid #8eaa9677;padding:6px 10px;border-radius:10px}
+#microscope .hlChoice{position:relative;display:flex;align-items:center;box-sizing:border-box;padding:9px 36px 9px 12px;margin-bottom:6px;line-height:1.4;overflow-wrap:anywhere;white-space:normal}
+#microscope .hlChoice:after{content:"";position:absolute;right:14px;top:calc(50% - 6px);width:8px;height:8px;border:solid currentColor;border-width:0 1px 1px 0;transform:rotate(45deg);pointer-events:none}
+#microscope .hlChoice:focus-within{outline:2px solid #73dcd3;outline-offset:1px}
+#microscope .hlChoice select{position:absolute;inset:0;margin:0;width:100%;height:100%;opacity:0;cursor:pointer;font:inherit}
 #microscope button[hidden]{display:none}
 #microscope header button{font:26px system-ui;border:none;background:none;width:44px}
 #microscope button[aria-pressed=true],#microscope button:hover{color:#072420;background:var(--gold)}

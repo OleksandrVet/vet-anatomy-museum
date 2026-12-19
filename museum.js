@@ -307,8 +307,8 @@ const lab=document.createElement('dialog')
 lab.id='microscope'
 lab.setAttribute('aria-label','Гістологія')
 lab.innerHTML=`<header><strong>Гістологія</strong><button aria-label="Закрити">×</button></header>
-<div class="hlBody"><select aria-label="Розділ гістології"></select>
-<select aria-label="Гістопрепарат"></select>
+<div class="hlBody"><div class="hlChoice"><span aria-hidden="true"></span><select aria-label="Розділ гістології"></select></div>
+<div class="hlChoice"><span aria-hidden="true"></span><select aria-label="Гістопрепарат"></select></div>
 <h3 class="hlName"></h3><div class="hlInfo"></div>
 <div class="hlStage"><div><img alt="" draggable="false"></div></div>
 <div class="hlTools"><button aria-label="Зменшити">−</button><button title="Скинути масштаб">100%</button><button aria-label="Збільшити">+</button><button>Позначки</button></div>
@@ -370,6 +370,8 @@ function display(i){
  pick.replaceChildren()
  slides.forEach((v,k)=>{if(v.group===s.group)pick.add(new Option(v.name,k))})
  pick.value=i
+ group.previousElementSibling.textContent=s.group
+ pick.previousElementSibling.textContent=s.name
  q(".hlName").textContent=s.name
  q('.hlInfo').textContent=[s.latin,s.animal||'Вид не вказано',s.method].filter(Boolean).join(' · ')
  img.alt=s.name;img.src=s.file
