@@ -46,14 +46,14 @@
 <g id="channels" stroke-linecap="round" fill="none"></g>
 <g id="papillae"></g><g id="leaf" stroke="#fff0c8" fill="none" stroke-width="1" stroke-linecap="round"></g>
 <g id="flow"></g><g id="labels"></g>
-</svg></figure><div class="key"><span>● Венозна кров</span><span>● Артеріальна кров</span></div></div>
+</svg></figure><canvas id="graph" width="800" height="216" style="width:100%;display:block;border-radius:12px;margin:6px auto;max-width:510px" aria-label="Відносні зміни за етапами"></canvas><div id="reading" style="color:#efcf93"></div><div style="font-size:13px">ЛШ — лівий шлуночок. Криві у відносних одиницях. Ведіть пальцем по графіку для перегляду фаз.</div><div class="key"><span>● Венозна кров</span><span>● Артеріальна кров</span></div></div>
 <section><small id="counter"></small><h2 id="title"></h2><p id="note"></p>
 <div class="row"><button id="play"></button><button id="again" aria-label="З початку" title="З початку">↺</button><select id="speed" aria-label="Швидкість демонстрації"><option value=".5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></div>
 <input type="range" min="0" max="999" value="0" id="time" aria-label="Позиція в серцевому циклі">
 <nav aria-label="Вибрати фазу"></nav>
 <details><summary>Як читати модель</summary><p>Серце ссавця в умовному розрізі. Світлі нитки між стулками та сосочковими м’язами — сухожилкові хорди. Вони утримують стулки від вивертання під час скорочення шлуночків. Праві камери показано ліворуч. Блакитний колір позначає кров із нижчим вмістом кисню. Світлі стулки показують роботу клапанів, рухомі стрілки — напрямок потоку.</p>
 <p>Натисніть номер фази, щоб зупинитися на ній. На швидкості 1× навчальний цикл триває 35 секунд, по 7 секунд на фазу. Час, форма камер і хід судин спрощені. Обидві порожнисті вени показано одним входом, легеневі вени — одним потоком.</p></details></section></article></main>
-<script>
+<script src="lab.js"></script><script>
 const $=s=>document.querySelector(s),svg=$('svg')
 function node(id,tag,attrs){
  const n=document.createElementNS(svg.namespaceURI,tag)
@@ -157,6 +157,7 @@ const buttons=phases.map(([start,name],i)=>{
 function ease(a,b){let x=Math.min(1,Math.max(0,(t-a)/(b-a)));return x*x*(3-2*x)}
 function shape(id,d){$('#'+id).setAttribute('d',d)}
 function paint(){
+ cardiac(t)
  let i=phases.filter(p=>t>=p[0]).length-1
  if(i!==phase){phase=i;$('#counter').textContent='Фаза 0'+(i+1)+' / 05';$('#title').textContent=phases[i][1];$('#note').textContent=phases[i][2]
  buttons.forEach((b,j)=>{b.classList.toggle('on',i===j);b.setAttribute('aria-pressed',i===j)})}

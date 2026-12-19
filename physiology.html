@@ -36,7 +36,7 @@
 <div id="detail" hidden>
 <div id="views"><button id="anatomy">Будова</button><button id="film">▶ Анімація</button></div>
 <article id="study">
-<div><div id="plate" class="photo"></div><canvas width="800" height="720" hidden></canvas></div>
+<div><div id="plate" class="photo"></div><canvas width="800" height="720" hidden></canvas><div id="stats" hidden><canvas id="graph" width="800" height="216" style="width:100%;display:block;border-radius:12px;margin:6px auto;max-width:510px" aria-label="Відносні зміни за етапами"></canvas></div></div>
 <div>
 <div class="row" id="browse"><button id="prev" aria-label="Назад">←</button><span id="count"></span><button id="next" aria-label="Далі">→</button></div>
 <div id="controls" hidden>
@@ -45,7 +45,7 @@
 <div id="steps"></div></div>
 <div aria-live="polite"><h2 id="part"></h2><p id="note"></p></div>
 <small id="hint"></small></div></article></div></main>
-<script>
+<script src="lab.js"></script><script>
 const data=[
 ['lungs','Дихальна','Легені','Вентиляція легень',[
 [50,15,'Трахея','Хрящові кільця підтримують просвіт трахеї, якою повітря проходить до бронхів.'],
@@ -66,18 +66,18 @@ const data=[
 [32,49,'Ниркова піраміда','У мозковій речовині проходять петлі нефронів і збірні трубочки, що беруть участь у концентруванні сечі.'],
 [59,48,'Ниркова миска','На цьому розрізі видно, як ниркові чашечки сходяться до миски, що переходить у сечовід.'],
 [77,81,'Сечовід','Хвилі скорочення гладеньких м’язів просувають сечу до сечового міхура.']],
-[['Фільтрація','Вода й малі молекули переходять із капілярів клубочка в капсулу нефрона. Клітини крові й більшість білків залишаються в судинах.'],
-['Реабсорбція','З канальця назад у кров надходять вода, глюкоза та потрібні організму іони. Стрілки показують напрямок перенесення.'],
-['Секреція','Деякі речовини переходять із крові в просвіт канальця. Секреція та реабсорбція можуть відбуватися одночасно.']]],
+[['Фільтрація','На графіках — дві умовні речовини. Вода й малі молекули переходять із капілярів клубочка в капсулу нефрона. Клітини крові й більшість білків залишаються в судинах.'],
+['Реабсорбція','У нормі майже вся глюкоза повертається в кров. З канальця назад у кров надходять вода, глюкоза та потрібні організму іони. Стрілки показують напрямок перенесення.'],
+['Секреція','Золотим показано умовний маркер, що лише секретується. Деякі речовини переходять із крові в просвіт канальця. Секреція та реабсорбція можуть відбуватися одночасно.']]],
 ['ovary','Статева','Яєчник','Овуляція',[
 [38,28,'Фолікул, що росте','У фолікулі розвивається ооцит. Навколишні клітини беруть участь в утворенні естрогенів.'],
 [68,37,'Великий фолікул','Порожнина заповнена фолікулярною рідиною. Ооцит на реконструкції показано збільшеним.'],
 [25,57,'Жовте тіло','Утворюється на місці фолікула після овуляції та виробляє прогестерон.']],
 [['Ріст фолікула','Зі збільшенням кількості фолікулярної рідини порожнина росте, а фолікул виступає над поверхнею яєчника.'],
-['Овуляція','Під дією піку лютеїнізувального гормону стінка зрілого фолікула розривається. Ооцит виходить з оточенням із клітин.'],
+['Овуляція','Після піку лютеїнізувального гормону (ЛГ) стінка зрілого фолікула розривається. Ооцит виходить з оточенням із клітин.'],
 ['Формування жовтого тіла','Стінка фолікула спадається. Його клітини перебудовуються й утворюють жовте тіло, яке секретує прогестерон.']]]
 ]
-const $=s=>document.querySelector(s), canvas=$('canvas'), c=canvas.getContext('2d')
+const $=s=>document.querySelector(s), canvas=$('#study canvas'), c=canvas.getContext('2d')
 const position=i=>(i%2*100)+'% '+(i>1?100:0)+'%'
 ;[['heart','Серцево-судинна','Серце','Серцевий цикл'],...data].forEach(([key,sys,name,topic],i)=>{
  const a=document.createElement('a')
@@ -123,10 +123,10 @@ function select(i){
 function mode(v){
  video=v;running=v;ms=0
  $('#plate').hidden=$('#browse').hidden=v
- canvas.hidden=$('#controls').hidden=!v
+ $('#stats').hidden=canvas.hidden=$('#controls').hidden=!v
  $('#film').setAttribute('aria-pressed',v);$('#anatomy').setAttribute('aria-pressed',!v)
  $('#hint').textContent=v?'Умовна схема · 7 с на етап при 1×. Натисніть номер, щоб зупинити показ.':'Навчальна реконструкція · Оберіть позначку'
- select(0);if(v)render()
+ select(0);if(v){$('#hint').textContent='Криві у відносних одиницях за етапами. Ведіть пальцем по графіку для покадрового перегляду.';render()}
 }
 $('#film').onclick=()=>mode(true);$('#anatomy').onclick=()=>mode(false)
 $('#prev').onclick=()=>select(index-1);$('#next').onclick=()=>select(index+1)
@@ -154,68 +154,7 @@ function render(){
  c.setTransform(2,0,0,2,0,0);c.lineCap='round';c.lineJoin='round'
  c.fillStyle='#0e2b29';c.fillRect(0,0,400,360)
  label(200,28,data[organ][3])
- const grad=c.createRadialGradient(155,135,5,200,175,176)
- grad.addColorStop(0,'#ffc5a3');grad.addColorStop(.55,'#be554f');grad.addColorStop(1,'#64252c')
- if(organ===0){
-  const a=k===0?f:k===1?1:1-f
-  for(const side of [-1,1]){
-   c.save();c.translate(200,105);c.scale(side*(.82+.18*a),.74+.26*a)
-   const p=new Path2D('M16 48Q42 -59 85 0C138 72 174 207 127 182Q79 157 28 163Q6 149 16 48')
-   c.fillStyle=grad;c.fill(p)
-   line('M0 23L61 85L88 133M52 76L77 61M65 93L109 101','#e7b49c',9)
-   c.restore()
-  }
-  line('M200 55V124M153 175L200 124L247 175','#f5bf9e',23)
-  line('M200 55V124M153 175L200 124L247 175','#245663',14)
-  if(k!==1){
-   const v=k?1-(u*3)%1:(u*3)%1
-   arrow(200,65+45*v,k?-1.57:1.57)
-   for(const s of [-1,1])arrow(200+s*(12+30*v),137+32*v,Math.atan2(1,s)+(k?Math.PI:0))
-  }
-  line('M35 314Q200 '+(176+120*a)+' 365 314',gold,9)
-  label(200,344,'Діафрагма')
- }else if(organ===1){
-  const v=k===0?0:k===1?.14*f:.14+.86*f,x=94+208*v
-  const pinch=k===0?0:k===1?f:1-f**5
-  for(const side of [-1,1]){
-   let d=''
-   for(let j=20;j<=380;j+=3){
-    const gap=48+16*Math.exp(-(((j-x)/53)**2))-41*pinch*Math.exp(-(((j-x+66)/28)**2))
-    d+=(d?'L':'M')+j+' '+(175+side*gap)
-   }
-   line(d,red,27);line(d,'#ffb69b',11)
-  }
-  oval(x,175,47,37,gold)
-  for(let j=0;j<12;j++)oval(x+Math.sin(j*8)*31,175+Math.cos(j*3)*17,4,4,'#bd772c')
-  label(200,84,'Колові м’язи');label(x,276,'Хімус')
-  arrow(200,316,0)
- }else if(organ===2){
-  label(200,65,'Кров',red)
-  line('M32 105H368','#902f40',32)
-  for(let i=0;i<9;i++)oval(42+(i+u*2)*35%320,105,9,6,red)
-  line('M33 254H366','#e4b181',55);line('M33 254H366','#6e5135',36)
-  label(200,317,'Просвіт канальця')
-  if(k===0){
-   oval(91,180,62,73,'#ddb476');oval(91,175,53,65,'#493f30')
-   line('M53 104C120 105 29 183 87 166S139 99 83 137S43 77 137 105',red,14)
-  }
-  for(let j=0;j<3;j++){
-   const x=k?115+j*85:66+j*25
-   arrow(x,k?174:210,k===1?-1.57:1.57)
-   oval(x,(k?116:180)+(k?126:68)*((u*2+j/3)%1)*(k===1?-1:1)+(k===1?126:0),5,5,gold)
-  }
- }else{
-  oval(166,196,132,106,grad)
-  for(let j=0;j<5;j++){oval(78+j*25,204+40*Math.sin(j),14,14,red);oval(78+j*25,204+40*Math.sin(j),9,9,'#733237')}
-  const size=k===0?29+44*f:k===1?73-26*f:47-31*f
-  oval(239,163,size+7,size+7,'#f6af95');oval(239,163,size,size,'#683335')
-  if(k===1)line('M292 112L324 88','#0e2b29',4+f*20)
-  if(k<2){
-   const x=k?275+82*f:239+.5*size,y=k?137-65*f:163-.36*size
-   oval(x,y,16,16,gold);oval(x,y,7,7,red)
-  }else for(let j=0;j<12;j++)oval(239+32*Math.cos(j*.524),163+32*Math.sin(j*.524),11+23*f,11+23*f,'#e6a62f')
-  label(200,335,['Фолікул','Вихід ооцита','Жовте тіло'][k])
- }
+ drawLab(t,k,u,f)
 }
 function frame(now){
  if(running&&!document.hidden){ms=(ms+Math.min(100,now-last)*Number($('#speed').value))%21000;render()}
