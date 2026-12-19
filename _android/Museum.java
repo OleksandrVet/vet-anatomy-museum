@@ -22,10 +22,10 @@ public final class Museum extends Activity {
             if (!local(u)) return null;
             String path=u.getPath();
             if ("/".equals(path)) path="/index.html";
-            if (path!=null && path.matches("/[a-zA-Z0-9_-]+[.](html|js|css|svg|webp|png)")) {
+            if (path!=null && path.matches("/[a-zA-Z0-9_-]+[.](html|js|css|svg|webp|png|jpg)")) {
                 String type=path.endsWith(".js")?"application/javascript":path.endsWith(".css")?"text/css":
                     path.endsWith(".svg")?"image/svg+xml":path.endsWith(".webp")?"image/webp":
-                    path.endsWith(".png")?"image/png":"text/html";
+                    path.endsWith(".jpg")?"image/jpeg":path.endsWith(".png")?"image/png":"text/html";
                 try {
                     return new WebResourceResponse(type,type.startsWith("image/")?null:"UTF-8",getAssets().open(path.substring(1)));
                 } catch(IOException missing) { /* Reject unknown local paths. */ }
