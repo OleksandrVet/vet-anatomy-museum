@@ -78,6 +78,129 @@ function restore(){
 window.initOrgans({add,remember,fav,syncStars})
 window.initEncyclopedia({add,db,openItem,remember,fav,syncStars})
 window.initAnomalies({add,db,openItem,remember,fav,syncStars})
+// Each row contains species index, optional Sketchfab ID and matching traits.
+{
+const topics={
+ kidney:['Нирка','Ren',['Поверхня','Відтік сечі','Як розпізнати'],
+ [4,null,'Гладка','Окремі сосочки → малі чашечки → великі чашечки → миска','Видовжена, сплющена. На розрізі видно кілька сосочків'],
+ [0,null,'Поділена борознами на частки','Окремі сосочки → чашечки → дві великі гілки сечоводу. Миски немає','Частки помітні навіть без розрізу'],
+ [3,null,'Гладка','Нирковий гребінь → миска з двома кінцевими закутками','Права має форму серця, ліва нагадує біб'],
+ [5,null,'Гладка','Нирковий гребінь → миска з бічними закутками','Обидві бобоподібні, права розташована краніальніше']],
+ stomach:['Шлунок','Gaster',['Будова','Слизова оболонка','Особливість травлення'],
+ [5,null,'Однокамерний','Залозиста по всій поверхні','Кислота й ферменти починають перетравлення білків'],
+ [0,null,'Рубець, сітка, книжка та сичуг','Три передшлунки без залоз. Сичуг залозистий','Мікробна ферментація передує травленню в сичузі'],
+ [3,null,'Однокамерний зі сліпим мішком','Складчастий край відмежовує беззалозисту частину від залозистої','Основна ферментація клітковини відбувається в сліпій та ободовій кишках'],
+ [4,null,'Однокамерний з дивертикулом','Невелика беззалозиста ділянка біля входу стравоходу','У залозистій частині відбувається кислотно-ферментативне травлення']],
+ lungs:['Легені','Pulmones',['Трахейний бронх','Права середня частка','Зовнішня будова'],
+ [0,null,'Є, прямує до правої краніальної частки','Є','Чіткі межі часточок. Права краніальна частка поділена на дві частини'],
+ [3,null,'Відсутній','Відсутня','Міжчасткові щілини слабко виражені'],
+ [4,null,'Є, прямує до правої краніальної частки','Є','Часточки добре помітні. Права краніальна частка не поділена'],
+ [5,null,'Відсутній','Є','Глибокі щілини між частками, межі часточок малопомітні']],
+ liver:['Печінка','Hepar',['Жовчний міхур','Поділ на частки','Розташування'],
+ [3,null,'Відсутній','Ліва частка поділена на медіальну й латеральну, права цілісна','Переважно праворуч під діафрагмою'],
+ [0,null,'Є','Межі часток неглибокі, виражений хвостатий відросток','Рубець зміщує печінку майже повністю праворуч'],
+ [5,null,'Є','Глибокі вирізки. Права й ліва частки поділені на медіальні та латеральні','Прилягає до діафрагми по обидва боки від серединної площини']],
+ uterus:['Матка та яєчники','Uterus et ovaria',['Роги матки','Тіло матки','Яєчники'],
+ [4,null,'Дуже довгі, утворюють численні петлі','Коротке відносно рогів','У статевозрілої свині часто нагадують гроно'],
+ [3,null,'Відносно короткі, дугоподібні','Добре розвинене','Бобоподібні. Овуляція відбувається в овуляційній ямці'],
+ [0,null,'Вигнуті, з’єднані міжроговими зв’язками','Коротке. На слизовій тіла й рогів є карункули','Овальні, контур залежить від стадії циклу']],
+ skull:['Череп','Cranium',['Очна ямка','Верхні різці','Видовий орієнтир'],
+ [3,'f1674ec37e6640f4a645a763b6d90990','Кістковий край замкнений','Шість у дорослої тварини','Виражений лицевий гребінь'],
+ [0,'cadd3c5bdfbd4530bd334151a6fbf5f0','Кістковий край замкнений','Відсутні. У живої тварини є зубна подушка','Широка лобова кістка, у рогатих особин є рогові відростки'],
+ [5,'b8f40d4d2f5c4768bea4e58dcabc1472','Кістковий край незамкнений, його доповнює орбітальна зв’язка','Шість у дорослої тварини','Великі альвеоли іклів, добре виражена вилична дуга']],
+ scapula:['Лопатка','Scapula',['Акроміон','Ость лопатки','Дорсальний край'],
+ [3,'b55e2ddbb66f4b08ac9f1303100c8d08','Відсутній','Поступово знижується біля шийки, посередині має горб','За життя продовжується широким лопатковим хрящем'],
+ [5,'6364669170a24b3d955acd88b9e01b6d','Є, з гачкоподібним відростком','Висока, завершується акроміоном','Вузька смужка хряща'],
+ [0,'ec6937202bc64616949621eb3a3a84ce','Є, чітко виступає над шийкою','Зростає у висоту в напрямку акроміона','За життя має широкий лопатковий хрящ']],
+ femur:['Стегнова кістка','Femur',['Третій вертлюг','Великий вертлюг','Блок стегнової кістки'],
+ [3,'ce9d6195a8844d1093a594c263c727ee','Великий виступ на латеральній поверхні тіла','Вирізка розділяє краніальну і каудальну частини','Медіальний гребінь значно більший і виступає проксимально'],
+ [5,'d0d5ca5c9fb9475a870c655ea8538bb2','Відсутній','Зазвичай на рівні головки або нижче','Гребені близькі за висотою'],
+ [4,'47ca2f43c70347c586d91cc83d5d0138','Відсутній','Масивний, без глибокої вирізки, характерної для коня','Гребені подібні за розмірами']]
+}
+const panel=document.createElement('dialog')
+panel.id='compare'
+panel.innerHTML=`<header><strong>Порівняльна анатомія</strong><button aria-label="Закрити">×</button></header>
+<div class="cpBody"><select aria-label="Анатомічна структура"></select>
+<em></em><div class="cpGrid"><select aria-label="Вид ліворуч"></select><select aria-label="Вид праворуч"></select></div>
+<div class="cpGrid cpViews"></div><small></small><table aria-label="Видові відмінності"></table></div>`
+panel.setAttribute('aria-label','Порівняльна анатомія')
+document.body.append(panel)
+const [topic,...sides]=panel.querySelectorAll('select'),views=panel.querySelector('.cpViews')
+const {animals,models}=window.encyOrgans
+const label=i=>i===0?'ВРХ':animals[i][0]
+function paint(key,a,b){
+ const [title,latin,traits,...rows]=topics[key]
+ topic.value=key
+ panel.querySelector('em').textContent=latin
+ views.replaceChildren()
+ const pair=[a,b].map((i,j)=>{
+  const select=sides[j]
+  select.replaceChildren(...rows.map(([n])=>new Option(label(n),n)))
+  select.value=i
+  const [,id,...values]=rows.find(r=>r[0]===i)
+  const name=title+' · '+label(i)
+  const card=document.createElement('div')
+  views.append(card)
+  if(id){
+   const model=rows6.find(x=>x[3]===id)
+   card.innerHTML='<button>▷ Відкрити 3D</button><a target="_blank" rel="noopener">Sketchfab ↗</a>'
+   const url='https://sketchfab.com/models/'+id
+   card.lastChild.href=url
+   card.lastChild.textContent=model[4]+' ↗'
+   card.firstChild.onclick=()=>{
+    const frame=document.createElement('iframe')
+    frame.title=name;frame.allowFullscreen=true;frame.src=url+'/embed?autostart=1'
+    card.firstChild.replaceWith(frame)
+   }
+  }else{
+   const src=models[i+'-'+key]?.[0]
+   const img=new Image()
+   img.src=src==null?'organ-'+i+'-'+key+'.webp':'organModel'+src+'.webp'
+   img.alt=name
+   const zoom=document.createElement('button')
+   zoom.setAttribute('aria-label','Збільшити · '+name)
+   zoom.append(img);card.append(zoom)
+   zoom.onclick=()=>{
+    const full=document.createElement('dialog')
+    full.className='cpZoom'
+    full.innerHTML='<button aria-label="Закрити"></button>'
+    full.firstChild.append(img.cloneNode(),document.createTextNode('Закрити ×'))
+    full.onclick=()=>full.close();full.onclose=()=>full.remove()
+    document.body.append(full);full.showModal()
+   }
+  }
+  return values
+ })
+ panel.querySelector('small').textContent=rows[0][1]?'Для 3D потрібен інтернет. Обертайте моделі окремо.':'Натисніть зображення, щоб збільшити. Масштаби різні.'
+ panel.querySelector('table').innerHTML='<thead><tr>'+[a,b].map(i=>'<th scope="col">'+label(i)+'</th>').join('')+'</tr></thead>'+traits.map((t,k)=>`<tbody><tr><th scope="rowgroup" colspan="2">${t}</th></tr><tr><td>${pair[0][k]}</td><td>${pair[1][k]}</td></tr></tbody>`).join('')
+ panel.dataset.pair=[a,b].join(',')
+}
+function launch(key){
+ const [,,,left,right]=topics[key]
+ paint(key,left[0],right[0])
+ panel.showModal();panel.scrollTop=0
+}
+for(const [key,[title,latin]] of Object.entries(topics)){
+ topic.add(new Option(title,key))
+ add('compare-'+key,'Порівняння · '+title,'Порівняльна анатомія',latin+' порівняльна анатомія',()=>launch(key))
+}
+topic.onchange=()=>{launch(topic.value);history.replaceState(null,'','#compare-'+topic.value)}
+sides.forEach((s,j)=>s.onchange=()=>{
+ const pair=sides.map(v=>Number(v.value))
+ if(pair[0]===pair[1])pair[1-j]=Number(panel.dataset.pair.split(',')[j])
+ paint(topic.value,...pair);s.focus()
+})
+panel.querySelector('header button').onclick=()=>panel.close()
+panel.onclose=()=>{
+ if(!panel.open)views.replaceChildren()
+ if(!panel.open&&location.hash.startsWith('#compare-'))history.replaceState(null,'','#home')
+}
+window.addEventListener('popstate',()=>{if(panel.open&&!location.hash.startsWith('#compare-'))panel.close()})
+$('#compare-home').onclick=()=>openItem(db.find(x=>x.id==='compare-kidney'))
+const link=document.createElement('button')
+link.textContent='Порівняльна анатомія';link.onclick=()=>$('#compare-home').click();$('#links').append(link)
+}
+
 if(location.hash)restore()
 $('#up').onclick=()=>{route.hidden=true}
 $('.brand').onclick=()=>{route.hidden=true}

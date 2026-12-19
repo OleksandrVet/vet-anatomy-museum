@@ -199,12 +199,12 @@ body:has(#route:not([hidden])) main *{scroll-margin-top:78px}
 #study li::marker,#study small{color:var(--gold)}
 #study h3{font:23px Georgia;margin:12px 0}
 
-#study-home{width:100%;display:flex;align-items:center;gap:clamp(10px,2vw,26px);text-align:left;padding:clamp(14px,2.3vw,28px);margin:16px 0 0;border:1px solid #b3965b;border-radius:16px;background:linear-gradient(105deg,#173e38,#0b2322 75%,#183731);color:var(--gold);height:auto;white-space:normal}
-#study-home:hover,#study-home:focus-visible{border-color:var(--gold);background:#174038}
-#study-home svg{flex:none;width:clamp(32px,5vw,58px);height:auto;fill:none;stroke:currentColor;stroke-width:1.5}
-#study-home b{display:block;font:clamp(18px,2vw,26px)/1.2 Georgia,serif;text-wrap:balance}
-#study-home small{display:block;margin-top:6px;font:14px/1.4 system-ui;color:#e1e6dc}
-#study-home svg:last-child{width:22px;margin-left:auto}
+:is(#study-home,#compare-home){width:100%;display:flex;align-items:center;gap:clamp(10px,2vw,26px);text-align:left;padding:clamp(14px,2.3vw,28px);margin:16px 0 0;border:1px solid #b3965b;border-radius:16px;background:linear-gradient(105deg,#173e38,#0b2322 75%,#183731);color:var(--gold);height:auto;white-space:normal}
+:is(#study-home,#compare-home):hover,:is(#study-home,#compare-home):focus-visible{border-color:var(--gold);background:#174038}
+:is(#study-home,#compare-home) svg{flex:none;width:clamp(32px,5vw,58px);height:auto;fill:none;stroke:currentColor;stroke-width:1.5}
+:is(#study-home,#compare-home) b{display:block;font:clamp(18px,2vw,26px)/1.2 Georgia,serif;text-wrap:balance}
+:is(#study-home,#compare-home) small{display:block;margin-top:6px;font:14px/1.4 system-ui;color:#e1e6dc}
+:is(#study-home,#compare-home) svg:last-child{width:22px;margin-left:auto}
 
 #study .tracks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-bottom:16px}
 #resources #study .tracks button{margin:0;background:#183b37;color:#fff6dc;border:1px solid #58746c;font:600 14px/1.25 system-ui;padding:9px 4px;overflow-wrap:anywhere}
@@ -259,3 +259,22 @@ body button.pin-open,#pins button{display:block;width:100%;min-height:44px;heigh
 #pins section{display:block;font:16px/1.4 system-ui;min-height:7em;padding:4px}
 #pins strong,#pins em{display:block;color:var(--gold)}
 #pins [hidden],#region3d[hidden]{display:none!important}
+
+#compare-home{margin-bottom:12px}
+#compare,.cpZoom{margin:auto;padding:0;border:1px solid var(--line);background:#0e2826;color:#fff9eb;border-radius:18px;width:min(920px,96vw);max-height:94dvh;overflow:auto;overscroll-behavior:contain;font:16px/1.45 system-ui}
+#compare::backdrop,.cpZoom::backdrop{background:#021111dd}
+body:has(#compare[open]){overflow:hidden}
+#compare header{display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:#0e2826;color:var(--gold);padding:6px 14px;z-index:1;border-bottom:1px solid var(--line)}
+#compare header button{background:none;border:none;color:inherit;font-size:26px;width:44px;height:44px;padding:0}
+.cpBody{padding:clamp(10px,2vw,22px)}
+#compare select,#compare .cpViews button,.cpZoom button{box-sizing:border-box;width:100%;min-width:0;background:#17433b;color:white;border:1px solid #8eaa96;border-radius:10px;padding:9px;font:inherit;min-height:46px}
+#compare em,#compare small{display:block;margin:8px 0 14px;color:#c9ded7}
+.cpGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:8px}
+#compare .cpViews button,#compare iframe{height:clamp(142px,39vw,340px);width:100%;padding:0;border-radius:10px;border:0;overflow:hidden}
+#compare img,.cpZoom img{display:block;width:100%;height:100%;object-fit:contain;background:white}
+.cpZoom img{height:76dvh}
+#compare a{color:var(--gold);font-size:13px;overflow-wrap:anywhere}
+#compare table{width:100%;table-layout:fixed;border-collapse:collapse;font-size:clamp(14px,2vw,17px);color:inherit}
+#compare th,#compare td{padding:9px 6px;border:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere;text-align:left}
+#compare th{text-align:center;color:var(--gold);background:#193b35}
+#compare thead th{color:white}
