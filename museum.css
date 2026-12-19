@@ -302,3 +302,4 @@ body:has(#microscope[open]){overflow:hidden}
 #microscope .hlTools button{flex:1;padding:4px;min-width:39px}
 #microscope .hlTools button:last-child{flex:2}
 #microscope .hlKey button{font-size:14px;margin:2px}
+#microscope .hlName{margin:12px 0 4px;color:var(--gold);font:clamp(18px,2vw,23px)/1.22 Georgia,serif;overflow-wrap:anywhere}#microscope .hlInfo{margin-top:4px}
