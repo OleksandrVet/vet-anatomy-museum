@@ -199,12 +199,12 @@ body:has(#route:not([hidden])) main *{scroll-margin-top:78px}
 #study li::marker,#study small{color:var(--gold)}
 #study h3{font:23px Georgia;margin:12px 0}
 
-:is(#study-home,#compare-home,#hist-home){width:100%;display:flex;align-items:center;gap:clamp(10px,2vw,26px);text-align:left;padding:clamp(14px,2.3vw,28px);margin:16px 0 0;border:1px solid #b3965b;border-radius:16px;background:linear-gradient(105deg,#173e38,#0b2322 75%,#183731);color:var(--gold);height:auto;white-space:normal}
-:is(#study-home,#compare-home,#hist-home):hover,:is(#study-home,#compare-home,#hist-home):focus-visible{border-color:var(--gold);background:#174038}
-:is(#study-home,#compare-home,#hist-home) svg{flex:none;width:clamp(32px,5vw,58px);height:auto;fill:none;stroke:currentColor;stroke-width:1.5}
-:is(#study-home,#compare-home,#hist-home) b{display:block;font:clamp(18px,2vw,26px)/1.2 Georgia,serif;text-wrap:balance}
-:is(#study-home,#compare-home,#hist-home) small{display:block;margin-top:6px;font:14px/1.4 system-ui;color:#e1e6dc}
-:is(#study-home,#compare-home,#hist-home) svg:last-child{width:22px;margin-left:auto}
+:is(#study-home,#compare-home,#hist-home,#path-home,#xray-home){width:100%;display:flex;align-items:center;gap:clamp(10px,2vw,26px);text-align:left;padding:clamp(14px,2.3vw,28px);margin:16px 0 0;border:1px solid #b3965b;border-radius:16px;background:linear-gradient(105deg,#173e38,#0b2322 75%,#183731);color:var(--gold);height:auto;white-space:normal}
+:is(#study-home,#compare-home,#hist-home,#path-home,#xray-home):hover,:is(#study-home,#compare-home,#hist-home,#path-home,#xray-home):focus-visible{border-color:var(--gold);background:#174038}
+:is(#study-home,#compare-home,#hist-home,#path-home,#xray-home) svg{flex:none;width:clamp(32px,5vw,58px);height:auto;fill:none;stroke:currentColor;stroke-width:1.5}
+:is(#study-home,#compare-home,#hist-home,#path-home,#xray-home) b{display:block;font:clamp(18px,2vw,26px)/1.2 Georgia,serif;text-wrap:balance}
+:is(#study-home,#compare-home,#hist-home,#path-home,#xray-home) small{display:block;margin-top:6px;font:14px/1.4 system-ui;color:#e1e6dc}
+:is(#study-home,#compare-home,#hist-home,#path-home,#xray-home) svg:last-child{width:22px;margin-left:auto}
 
 #study .tracks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-bottom:16px}
 #resources #study .tracks button{margin:0;background:#183b37;color:#fff6dc;border:1px solid #58746c;font:600 14px/1.25 system-ui;padding:9px 4px;overflow-wrap:anywhere}
@@ -278,31 +278,44 @@ body:has(#compare[open]){overflow:hidden}
 #compare th,#compare td{padding:9px 6px;border:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere;text-align:left}
 #compare th{text-align:center;color:var(--gold);background:#193b35}
 #compare thead th{color:white}
-#hist-home{margin-bottom:12px}
-#microscope{box-sizing:border-box;margin:auto;background:#0e2826;color:#fff9eb;border:1px solid var(--line);border-radius:17px;width:min(94vw,940px);max-width:98vw;max-height:96dvh;padding:0;overscroll-behavior:contain;font:16px/1.45 system-ui}
-#microscope::backdrop{background:#021111ed}
-body:has(#microscope[open]){overflow:hidden}
-#microscope header,.hlTools,.hlNav{display:flex;gap:6px;justify-content:space-between;align-items:center}
-#microscope header{position:sticky;top:0;background:#0e2826;color:var(--gold);font:22px Georgia,serif;z-index:3;padding:4px 14px;border-bottom:1px solid var(--line)}
+#xray-home{margin-bottom:12px}
+.imageLab{box-sizing:border-box;margin:auto;background:#0e2826;color:#fff9eb;border:1px solid var(--line);border-radius:17px;width:min(94vw,940px);max-width:98vw;max-height:96dvh;padding:0;overscroll-behavior:contain;font:16px/1.45 system-ui}
+.imageLab::backdrop{background:#021111ed}
+body:has(.imageLab[open]){overflow:hidden}
+.imageLab header,.hlTools,.hlNav{display:flex;gap:6px;justify-content:space-between;align-items:center}
+.imageLab header{position:sticky;top:0;background:#0e2826;color:var(--gold);font:22px Georgia,serif;z-index:3;padding:4px 14px;border-bottom:1px solid var(--line)}
 .hlBody{padding:clamp(8px,2vw,20px)}
-#microscope button,#microscope .hlChoice{min-height:42px;min-width:0;font:inherit;background:#17433b;color:white;border:1px solid #8eaa9677;padding:6px 10px;border-radius:10px}
-#microscope .hlChoice{position:relative;display:flex;align-items:center;box-sizing:border-box;padding:9px 36px 9px 12px;margin-bottom:6px;line-height:1.4;overflow-wrap:anywhere;white-space:normal}
-#microscope .hlChoice:after{content:"";position:absolute;right:14px;top:calc(50% - 6px);width:8px;height:8px;border:solid currentColor;border-width:0 1px 1px 0;transform:rotate(45deg);pointer-events:none}
-#microscope .hlChoice:focus-within{outline:2px solid #73dcd3;outline-offset:1px}
-#microscope .hlChoice select{position:absolute;inset:0;margin:0;width:100%;height:100%;opacity:0;cursor:pointer;font:inherit}
-#microscope button[hidden]{display:none}
-#microscope header button{font:26px system-ui;border:none;background:none;width:44px}
-#microscope button[aria-pressed=true],#microscope button:hover{color:#072420;background:var(--gold)}
-#microscope button:disabled{opacity:.55}
+.imageLab button,.imageLab .hlChoice{min-height:42px;min-width:0;font:inherit;background:#17433b;color:white;border:1px solid #8eaa9677;padding:6px 10px;border-radius:10px}
+.imageLab .hlChoice{position:relative;display:flex;align-items:center;box-sizing:border-box;padding:9px 36px 9px 12px;margin-bottom:6px;line-height:1.4;overflow-wrap:anywhere;white-space:normal}
+.imageLab .hlChoice:after{content:"";position:absolute;right:14px;top:calc(50% - 6px);width:8px;height:8px;border:solid currentColor;border-width:0 1px 1px 0;transform:rotate(45deg);pointer-events:none}
+.imageLab .hlChoice:focus-within{outline:2px solid #73dcd3;outline-offset:1px}
+.imageLab .hlChoice select{position:absolute;inset:0;margin:0;width:100%;height:100%;opacity:0;cursor:pointer;font:inherit}
+.imageLab button[hidden]{display:none}
+.imageLab header button{font:26px system-ui;border:none;background:none;width:44px}
+.imageLab button[aria-pressed=true],.imageLab button:hover{color:#072420;background:var(--gold)}
+.imageLab button:disabled{opacity:.55}
 .hlInfo,.hlBody small,.hlBody footer{display:block;margin:10px 0;color:#c1d9d3;font:14px/1.5 system-ui}
 .hlBody footer{padding-top:10px;border-top:1px solid var(--line)}
 .hlBody a{color:var(--gold)}
 .hlStage{height:clamp(215px,44dvh,570px);background:#041411;border-radius:12px;position:relative;overflow:hidden;touch-action:none;user-select:none;cursor:grab}
 .hlStage div{position:absolute;left:50%;top:50%}
 .hlStage img{display:block;width:100%;height:100%;max-width:none;max-height:none;pointer-events:none}
-#microscope .hlStage button{position:absolute;transform:translate(-50%,-50%);border-radius:50%;padding:0;width:29px;height:29px;min-height:0;border:2px solid white;box-shadow:0 1px 6px #0008}
+.imageLab .hlStage button{position:absolute;transform:translate(-50%,-50%);border-radius:50%;padding:0;width:29px;height:29px;min-height:0;border:2px solid white;box-shadow:0 1px 6px #0008}
 .hlTools,.hlNav{margin:10px 0;font-size:15px}
-#microscope .hlTools button{flex:1;padding:4px;min-width:39px}
-#microscope .hlTools button:last-child{flex:2}
-#microscope .hlKey button{font-size:14px;margin:2px}
-#microscope .hlName{margin:12px 0 4px;color:var(--gold);font:clamp(18px,2vw,23px)/1.22 Georgia,serif;overflow-wrap:anywhere}#microscope .hlInfo{margin-top:4px}
+.imageLab .hlTools button{flex:1;padding:4px;min-width:39px}
+.imageLab .hlTools button:last-child{flex:2}
+.imageLab .hlKey button{font-size:14px;margin:2px}
+.imageLab .hlName{margin:12px 0 4px;color:var(--gold);font:clamp(18px,2vw,23px)/1.22 Georgia,serif;overflow-wrap:anywhere}.imageLab .hlInfo{margin-top:4px}
+
+.tissuePair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(8px,1.5vw,18px);margin-top:16px}
+.tissuePair :is(#hist-home,#path-home){margin:0;min-width:0;overflow-wrap:anywhere}
+.imageLab .hlStage button.targetRing{background:transparent;color:transparent;border-color:#ffdc84;box-shadow:0 0 0 1px #05251f}
+.imageLab footer{overflow-wrap:anywhere}
+.imageLab .saveItem{display:block;width:100%;margin:12px 0}
+.imageLab header strong{font-size:clamp(17px,5vw,22px);overflow-wrap:anywhere}
+@media(max-width:820px){
+ .tissuePair :is(#hist-home,#path-home){position:relative;flex-direction:column;align-items:center;text-align:center;justify-content:flex-start;gap:10px;padding:16px 4px}
+ .tissuePair :is(#hist-home,#path-home) svg:last-child{position:absolute;right:8px;top:8px;width:16px}
+ .tissuePair :is(#hist-home,#path-home) b{font-size:clamp(15px,4.65vw,22px)}
+ .tissuePair :is(#hist-home,#path-home) small{font-size:clamp(12px,3.4vw,14px)}
+}

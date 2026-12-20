@@ -403,18 +403,53 @@ const slides=[
 {"id": "nw27", "group": "Лімфатичні вузли", "name": "Лімфатичний вузол свині", "latin": "Lymphonodus", "animal": "Свиня", "note": "На знімку позначено капсулу (1), підкапсульний синус (2), центри розмноження (3), лімфоїдний вузлик (4) і трабекули (5).", "method": "Азан · об’єктив 56×", "tags": [], "w": 2229, "h": 1516, "file": "microNw27.jpg", "author": "Gleiberg", "source": "https://commons.wikimedia.org/wiki/File:Lymphknoten_%28Schwein%29.jpg", "lic": "2.0/de"},
 {"id": "nw206", "group": "Лімфатичні вузли", "name": "Лімфоїдна тканина у фазовому контрасті", "latin": "Textus lymphoideus", "animal": "Ссавець", "note": "Знайдіть групи щільно розташованих клітин. Фазовий контраст перетворює відмінності оптичного шляху світла на відмінності яскравості.", "method": "Негативний фазовий контраст", "tags": [], "w": 960, "h": 614, "file": "microNw206.jpg", "author": "Doc. RNDr. Josef Reischig, CSc.", "source": "https://commons.wikimedia.org/wiki/File:Lymph_node_(254_06)_Mammal.jpg", "lic": "3.0"},
 {"id": "nw207", "group": "Лімфатичні вузли", "name": "Клітини лімфатичного вузла", "latin": "Lymphonodus", "animal": "Ссавець", "note": "Розгляньте контури клітин. Видимий рельєф створює диференційно-інтерференційний контраст, тому за ним не визначають висоту клітин.", "method": "Контраст Номарського", "tags": [], "w": 960, "h": 614, "file": "microNw207.jpg", "author": "Doc. RNDr. Josef Reischig, CSc.", "source": "https://commons.wikimedia.org/wiki/File:Lymph_node_(265_34)_Mammal.jpg", "lic": "3.0"}]
+const pathSlides=[
+{"id":"c7","name":"Губчаста енцефалопатія","group":"Ураження нервової системи","animal":"Велика рогата худоба","method":"Головний мозок","note":"Знайдіть численні світлі вакуолі різного діаметра в сірій речовині. Саме вони надають тканині губчастого вигляду.","tags":[[86,77,"Група вакуоль"]],"w":700,"h":558,"file":"diagnostics/C7.jpg","author":"Dr. Al Jenny","source":"https://commons.wikimedia.org/wiki/File:Histology_bse.jpg","terms":"Public domain"},
+{"id":"v35","name":"Негнійний енцефаліт","group":"Ураження нервової системи","animal":"Тюлень звичайний","method":"Кора головного мозку · Гематоксилін та еозин","note":"На зрізі мозку тюленя з чумою тюленів простежте хід судини. Навколо неї видно щільне скупчення клітин, яке називають периваскулярною муфтою.","tags":[[80,51,"Периваскулярна муфта"]],"w":600,"h":388,"file":"diagnostics/V35.jpg","author":"G. Müller et al. · Emerging Infectious Diseases, 2004","source":"https://commons.wikimedia.org/wiki/File:Phocine_distemper_encephalitis.jpg","terms":"Public domain"},
+{"id":"v13","name":"Бронхіоліт при чумі м’ясоїдних","group":"Запальні процеси","animal":"Гієнова собака","method":"Легеня · Гематоксилін та еозин","note":"На верхньому зображенні запальні клітини й клітинні рештки заповнюють просвіт бронхіоли. На нижньому стрілки вказують на еозинофільні включення в цитоплазмі епітеліоцитів.","tags":[[50,25,"Вміст бронхіоли"],[61,64,"Епітелій із включеннями"]],"w":500,"h":643,"file":"diagnostics/V13.jpg","author":"M. W. G. van de Bildt et al. · Emerging Infectious Diseases, 2002","source":"https://commons.wikimedia.org/wiki/File:Canine_distemper_pathology.jpg","terms":"Public domain"},
+{"id":"v25","name":"Запалення нирки при інфекційному перитоніті котів","group":"Запальні процеси","animal":"Кіт","method":"Нирка","note":"Знайдіть скупчення запальних клітин. В описі препарату зазначено нейтрофіли та макрофаги. Самого інфільтрату недостатньо для встановлення причини запалення.","tags":[[77,56,"Запальний інфільтрат"]],"w":350,"h":246,"file":"diagnostics/V25.jpg","author":"K. Baranik, B. E. LeRoy, K. S. Latimer, A. W. Roberts, M. Johnson, H. L. Tarpley · University of Georgia","source":"https://commons.wikimedia.org/wiki/File:FIPHisto1.jpg","terms":"Attribution"},
+{"id":"v2","name":"Апоптоз гепатоцита","group":"Ушкодження та загибель клітин","animal":"Миша","method":"Печінка","note":"Порівняйте клітину біля вістря стрілки із сусідніми гепатоцитами. Зверніть увагу на зменшення її розміру й ущільнення ядерного матеріалу.","tags":[[45,52,"Клітина в стані апоптозу"]],"w":417,"h":417,"file":"diagnostics/V2.jpg","author":"Laboratory of Experimental Pathology, Division of Intramural Research, NIEHS (NIH)","source":"https://commons.wikimedia.org/wiki/File:Apoptosis_mouseliver.jpg","terms":"Public domain"},
+{"id":"v3","name":"Апоптоз кількох гепатоцитів","group":"Ушкодження та загибель клітин","animal":"Миша","method":"Печінка","note":"Стрілками позначено кілька клітин у стані апоптозу. Зіставте їхні контури та забарвлення ядер із попереднім препаратом.","tags":[[42,82,"Ділянка апоптозу"]],"w":417,"h":417,"file":"diagnostics/V3.jpg","author":"Laboratory of Experimental Pathology, Division of Intramural Research, NIEHS (NIH)","source":"https://commons.wikimedia.org/wiki/File:Apoptosis_multi_mouseliver.jpg","terms":"Public domain"},
+{"id":"v7","name":"Внутрішньоклітинні включення та некроз печінки","group":"Ушкодження та загибель клітин","animal":"Удав звичайний","method":"Печінка · Гематоксилін та еозин · 1000×","note":"Стрілки вказують на рожеві включення в цитоплазмі гепатоцитів при хворобі тілець-включень удавів. Ліворуч унизу видно інтенсивно забарвлені скупчення бактерій у ділянці некрозу.","tags":[[66,64,"Гепатоцити з включеннями"],[31,77,"Бактеріальні скупчення"]],"w":791,"h":596,"file":"diagnostics/V7.jpg","author":"Joint Pathology Center","source":"https://commons.wikimedia.org/wiki/File:BIBD_liver_092403-1_v1.jpg","terms":"Public domain"},
+{"id":"c8","name":"Саркоцисти в м’язах язика","group":"Паразитарні ураження","animal":"Велика рогата худоба","method":"Язик · Близько 400×","note":"Знайдіть три округлі профілі цист Sarcocystis hominis серед поперечних зрізів м’язових волокон. Порівняйте щільне фіолетове наповнення цист із рожевою саркоплазмою.","tags":[[34,41,"Саркоциста"],[70,37,"Саркоциста"],[52,69,"Саркоциста"]],"w":960,"h":628,"file":"diagnostics/C8.jpg","author":"ARS Photo Unit","source":"https://commons.wikimedia.org/wiki/File:Sarcocystis_hominis_tissue_cyst_in_beef_tongue.jpg","terms":"Public domain"},
+{"id":"c9","name":"Стефанофіляріоз шкіри","group":"Паразитарні ураження","animal":"Велика рогата худоба","method":"Шкіра","note":"Простежте хвилясту межу епідермісу й дерми. У дермі знайдіть поперечний зріз нематоди роду Stephanofilaria та розгляньте її зовнішній контур.","tags":[[66,46,"Поперечний зріз нематоди"],[32,23,"Епідерміс"]],"w":905,"h":763,"file":"diagnostics/C9.jpg","author":"Alan R Walker","source":"https://commons.wikimedia.org/wiki/File:Stephanofilaria-cattle-skin.jpg","terms":"CC BY-SA 3.0"},
+{"id":"v28","name":"Ехінококова кіста","group":"Паразитарні ураження","animal":"Вівця","method":"Стінка кісти","note":"Зліва направо простежте перехід від волокнистої тканини до шаруватої оболонки кісти. Праворуч у виводкових капсулах видно численні протосколекси Echinococcus granulosus.","tags":[[13,80,"Фіброзна тканина"],[32,54,"Шарувата оболонка"],[74,68,"Протосколекси"]],"w":699,"h":482,"file":"diagnostics/V28.jpg","author":"CDC / Dr. Peter Schantz · PHIL 910","source":"https://commons.wikimedia.org/wiki/File:Histopathology_of_Echinococcus_granulosus_hydatid_cyst_in_a_sheep_09G0016_lores.jpg","terms":"Public domain"},
+{"id":"v46","name":"Ураження хряща при міксобольозі","group":"Паразитарні ураження","animal":"Лососева риба","method":"Хрящ · Забарвлення за Гімзою","note":"У хрящовій тканині знайдіть округлі спори Myxobolus cerebralis. На окремих профілях добре видно парні темні полярні капсули.","tags":[[39,71,"Спора з двома полярними капсулами"]],"w":960,"h":643,"file":"diagnostics/V46.jpg","author":"Dr. Thomas L. Wellborn, Jr. / NOAA","source":"https://commons.wikimedia.org/wiki/File:Whirling_disease_pathology.jpg","terms":"Public domain"},
+{"id":"v27","name":"Меланома сірої кобили","group":"Новоутворення","animal":"Кінь","method":"Періанальна ділянка · Гематоксилін та еозин · 100×","note":"Порівняйте ділянки пухлини з різною кількістю темного пігменту. Зверніть увагу на нерівномірний розподіл меланіну серед клітин.","tags":[[20,28,"Пігментована ділянка"]],"w":960,"h":720,"file":"diagnostics/V27.jpg","author":"Alex brollo","source":"https://commons.wikimedia.org/wiki/File:Grey_horse_melanoma_1.JPG","terms":"CC BY-SA 3.0"}
+]
+const xraySlides=[
+{"id":"d37","name":"Кульшові суглоби в нормі","group":"Кульшові суглоби й таз","animal":"Собака","method":"Таз","note":"Порівняйте обидва суглоби. Оцініть округлість головок стегнових кісток і те, наскільки глибоко вони входять у кульшові западини. Далі відкрийте приклад дисплазії.","tags":[[36,53,"Головка стегнової кістки"],[65,52,"Головка стегнової кістки"]],"w":1750,"h":1313,"file":"diagnostics/d37.webp","author":"Joel Mills","source":"https://commons.wikimedia.org/wiki/File:Normal_canine_hips.JPG","terms":"CC BY-SA 3.0"},
+{"id":"d4","name":"Двобічна дисплазія кульшових суглобів","group":"Кульшові суглоби й таз","animal":"Собака","method":"Цуценя лабрадора-ретривера","note":"Порівняйте з попереднім знімком. Ліва головка стегнової кістки, яку видно праворуч на знімку, лише частково вкрита краєм кульшової западини.","tags":[[71,47,"Лівий кульшовий суглоб"],[31,51,"Правий кульшовий суглоб"]],"w":1750,"h":1313,"file":"diagnostics/d4.webp","author":"Joel Mills (Joelmills)","source":"https://commons.wikimedia.org/wiki/File:Bilateral_hip_dysplasia.JPG","terms":"CC BY-SA 3.0"},
+{"id":"d2","name":"Ендопротез кульшового суглоба","group":"Кульшові суглоби й таз","animal":"Собака","method":"Таз","note":"Праворуч на знімку видно металевий ендопротез лівого кульшового суглоба. З протилежного боку оцініть зміну форми головки стегнової кістки при остеоартрозі.","tags":[[72,50,"Ендопротез"],[26,52,"Зміна форми головки"]],"w":1750,"h":1313,"file":"diagnostics/d2.webp","author":"Joel Mills (Joelmills)","source":"https://commons.wikimedia.org/wiki/File:Artificial_hip_in_dog.JPG","terms":"CC BY-SA 3.0"},
+{"id":"x21","name":"Перелом таза","group":"Кульшові суглоби й таз","animal":"Кіт","method":"Таз і тазові кінцівки","note":"Почніть із крижової кістки й простежте контури правої та лівої половин таза. Порівняйте симетрію затульних отворів і положення кульшових суглобів.","tags":[[50,48,"Тазове кільце"]],"w":500,"h":651,"file":"diagnostics/X21.jpg","author":"Poowang","source":"https://commons.wikimedia.org/wiki/File:Pelvic_fracture_in_cat.jpg","terms":"CC BY-SA 4.0"},
+{"id":"d16","name":"Кисть правої грудної кінцівки","group":"Кінцівки","animal":"Собака","method":"Голдендудль · 2 роки","note":"Від зап’ястка простежте кожну п’ясткову кістку до відповідного пальця. Порівняйте довжину середніх і крайніх пальців.","tags":[[55,30,"Зап’ясток"],[49,52,"П’ясток"],[46,79,"Фаланги"]],"w":269,"h":773,"file":"diagnostics/d16.jpg","author":"Bahnsen","source":"https://commons.wikimedia.org/wiki/File:Dogs_paw_y-ray_ap.jpg","terms":"CC BY 4.0"},
+{"id":"d21","name":"Перелом обох кісток гомілки","group":"Кінцівки","animal":"Собака","method":"Цуценя · Дві проєкції","note":"На обох знімках простежте переривання кортикального шару великогомілкової та малогомілкової кісток. На бічній проєкції зверніть увагу на великий кістковий уламок.","tags":[[20,24,"Зона перелому"],[77,27,"Уламок"]],"w":1750,"h":1313,"file":"diagnostics/d21.webp","author":"Fourrure ( http://www.boulesdefourrure.fr )","source":"https://commons.wikimedia.org/wiki/File:Fracture_tibia%2Bfibula.jpg","terms":"CC BY-SA 2.0"},
+{"id":"x18","name":"Череп у двох проєкціях","group":"Голова та грудна клітка","animal":"Кіт","method":"Сіамський кіт","note":"Знайдіть очні ямки та нижню щелепу на обох знімках. Простежте, як на бічному зображенні накладаються парні кістки.","tags":[[35,47,"Ділянка очної ямки"],[76,49,"Лицевий відділ"]],"w":960,"h":600,"file":"diagnostics/X18.jpg","author":"Santamarcanda","source":"https://commons.wikimedia.org/wiki/File:Head%C2%B4s_cat_radiography.jpg","terms":"CC BY-SA 4.0"},
+{"id":"x30","name":"Органи грудної порожнини","group":"Голова та грудна клітка","animal":"Кіт","method":"Бічна проєкція","note":"Знайдіть ребра, тінь серця та дугоподібний контур діафрагми. Повітря в легенях зумовлює темніше тло навколо серця.","tags":[[48,63,"Тінь серця"],[66,48,"Легеневе поле"]],"w":960,"h":679,"file":"diagnostics/X30.jpg","author":"Dr Tissier","source":"https://commons.wikimedia.org/wiki/File:Radiographie_thoracique_chez_un_chat.jpg","terms":"CC BY-SA 4.0"},
+{"id":"d34","name":"Розширення стравоходу","group":"Голова та грудна клітка","animal":"Собака","method":"Ірландський сетер · Бічна проєкція","note":"Знайдіть заповнений газом розширений стравохід під хребтом. Зверніть увагу на зміщення тіні серця в бік груднини.","tags":[[58,36,"Розширений стравохід"],[59,71,"Тінь серця"]],"w":1750,"h":1464,"file":"diagnostics/d34.webp","author":"Kalumet","source":"https://commons.wikimedia.org/wiki/File:Megaoesophagus_dog.jpg","terms":"CC BY-SA 4.0"},
+{"id":"x40","name":"Голка у стравоході","group":"Голова та грудна клітка","animal":"Кіт","method":"Шия та грудна клітка","note":"Збільште ділянку над стрілкою. Відрізніть тонку лінійну тінь голки від ширшої ендотрахеальної трубки, розміщеної на знімку вище.","tags":[[50,56,"Ділянка стороннього тіла"]],"w":960,"h":720,"file":"diagnostics/X40.jpg","author":"Joel Mills (Joelmills)","source":"https://commons.wikimedia.org/wiki/File:X-ray_Needle_swallowed_by_cat.JPG","terms":"CC BY-SA 3.0"},
+{"id":"x10","name":"Ідентифікаційний мікрочип","group":"Голова та грудна клітка","animal":"Кіт","method":"М’які тканини над хребтом","note":"Над остистими відростками знайдіть невелику видовжену рентгеноконтрастну тінь. Зверніть увагу, що мікрочип міститься в м’яких тканинах.","tags":[[50,48,"Мікрочип"]],"w":960,"h":658,"file":"diagnostics/X10.jpg","author":"Joel Mills (Joelmills)","source":"https://commons.wikimedia.org/wiki/File:Feline_identifying_microchip.JPG","terms":"CC BY-SA 3.0"},
+{"id":"x24","name":"Оглядова рентгенограма живота","group":"Травна система","animal":"Кіт","method":"Права бічна проєкція","note":"Простежте газ у кишкових петлях та вміст ободової кишки під поперековими хребцями. Оцініть, як відрізняються їхні тіні.","tags":[[59,48,"Ділянка ободової кишки"]],"w":960,"h":753,"file":"diagnostics/X24.jpg","author":"Anja","source":"https://commons.wikimedia.org/wiki/File:Radio_abdominale_chat_-_LL_D_-_normale.jpg","terms":"CC BY-SA 4.0"},
+{"id":"d7","name":"Стороннє тіло у шлунку","group":"Травна система","animal":"Собака","method":"Черевна порожнина","note":"Знайдіть у шлунку чітко окреслену тінь із паралельними краями. За описом автора, собака проковтнув кришку від пляшки.","tags":[[59,79,"Кришка від пляшки"]],"w":1750,"h":1313,"file":"diagnostics/d7.webp","author":"Joel Mills (Joelmills)","source":"https://commons.wikimedia.org/wiki/File:Bottle_top_swallowed_by_dog.JPG","terms":"CC BY-SA 3.0"},
+{"id":"d6","name":"Гостре розширення та заворот шлунка","group":"Травна система","animal":"Собака","method":"Німецька вівчарка","note":"Оцініть, яку частину черевної порожнини займає розтягнутий газом шлунок. На наступному знімку іншого собаки розгляньте положення воротаря.","tags":[[46,55,"Газ у шлунку"]],"w":1750,"h":1313,"file":"diagnostics/d6.webp","author":"Joel Mills","source":"https://commons.wikimedia.org/wiki/File:Bloat_x-ray.JPG","terms":"CC BY-SA 3.0"},
+{"id":"d22","name":"Ознака подвійної бульбашки","group":"Травна система","animal":"Собака","method":"Розширення та заворот шлунка","note":"Знайдіть дві газові тіні, розділені смугою м’якотканинної щільності. На вихідному знімку підписано воротар, дванадцятипалу кишку та тіло шлунка.","tags":[[34,66,"Воротар"],[69,58,"Тіло шлунка"]],"w":1750,"h":1313,"file":"diagnostics/d22.webp","author":"Joel Mills","source":"https://commons.wikimedia.org/wiki/File:GDV_x-ray.JPG","terms":"CC BY-SA 3.0"},
+{"id":"d5","name":"Камені сечового міхура","group":"Сечова та статева системи","animal":"Собака","method":"Черевна порожнина","note":"У каудальній частині живота знайдіть групу округлих рентгеноконтрастних утворень. Порівняйте їхню щільність із навколишніми м’якими тканинами.","tags":[[52,57,"Конкременти"]],"w":1750,"h":1313,"file":"diagnostics/d5.webp","author":"Joel Mills (Joelmills)","source":"https://commons.wikimedia.org/wiki/File:Bladder_stones_x-ray.JPG","terms":"CC BY-SA 3.0"},
+{"id":"x31","name":"Вагітність кішки","group":"Сечова та статева системи","animal":"Кішка","method":"Черевна порожнина","note":"Знайдіть округлі контури черепів і простежте хребти плодів. За описом автора, на знімку п’ять плодів. Зверніть увагу на накладання кісткових тіней.","tags":[[50,37,"Ділянка проєкції плодів"]],"w":500,"h":747,"file":"diagnostics/X31.jpg","author":"Santamarcanda","source":"https://commons.wikimedia.org/wiki/File:Radiography_of_a_pregnant_cat.jpg","terms":"CC BY-SA 4.0"}
+]
+function initGallery(slides,prefix,dialogId,title,kind,keywords){
 const lab=document.createElement('dialog')
-lab.id='microscope'
-lab.setAttribute('aria-label','Гістологія')
-lab.innerHTML=`<header><strong>Гістологія</strong><button aria-label="Закрити">×</button></header>
-<div class="hlBody"><div class="hlChoice"><span aria-hidden="true"></span><select aria-label="Розділ гістології"></select></div>
-<div class="hlChoice"><span aria-hidden="true"></span><select aria-label="Гістопрепарат"></select></div>
+lab.id=dialogId
+lab.className='imageLab'
+lab.setAttribute('aria-label',title)
+lab.innerHTML=`<header><strong>${title}</strong><button aria-label="Закрити">×</button></header>
+<div class="hlBody"><div class="hlChoice"><span aria-hidden="true"></span><select aria-label="Тема"></select></div>
+<div class="hlChoice"><span aria-hidden="true"></span><select aria-label="${kind}"></select></div>
 <h3 class="hlName"></h3><div class="hlInfo"></div>
 <div class="hlStage"><div><img alt="" draggable="false"></div></div>
 <div class="hlTools"><button aria-label="Зменшити">−</button><button title="Скинути масштаб">100%</button><button aria-label="Збільшити">+</button><button>Позначки</button></div>
 <div class="hlKey"></div><p></p>
 <div class="hlNav"><button>‹ Назад</button><span></span><button>Далі ›</button></div>
-<small>Кнопки − та + змінюють масштаб фото. Натисніть відсоток, щоб повернути початковий вигляд. Збільшений знімок можна пересувати пальцем.</small>
+<button class="saveItem"></button><small>Кнопки − та + змінюють масштаб фото. Натисніть відсоток, щоб повернути початковий вигляд. Збільшений знімок можна пересувати пальцем.</small>
 <footer></footer></div>`
 document.body.append(lab)
 const q=s=>lab.querySelector(s), [group,pick]=lab.querySelectorAll('select')
@@ -438,7 +473,7 @@ function zoom(z,cx=0,cy=0){
 }
 minus.onclick=()=>zoom(scale/1.5)
 plus.onclick=()=>zoom(scale*1.5)
-reset.onclick=()=>zoom(1)
+reset.onclick=()=>{zoom(1);toggleLabels(marks.getAttribute('aria-pressed')==='true')}
 const points=new Map()
 function gesture(){
  const [a,b=a]=[...points.values()],r=stage.getBoundingClientRect()
@@ -459,7 +494,7 @@ stage.onpointermove=e=>{
 function toggleLabels(show){
  marks.setAttribute('aria-pressed',String(show))
  q('.hlKey').hidden=!show
- plane.querySelectorAll('button').forEach(b=>b.hidden=!show)
+ plane.querySelectorAll('button').forEach(b=>{b.hidden=!show;b.classList.remove('targetRing')})
 }
 marks.onclick=()=>toggleLabels(marks.getAttribute('aria-pressed')!=='true')
 for(const name of new Set(slides.map(s=>s.group)))group.add(new Option(name,name))
@@ -472,7 +507,9 @@ function display(i){
  pick.value=i
  group.previousElementSibling.textContent=s.group
  pick.previousElementSibling.textContent=s.name
- q(".hlName").textContent=s.name
+ q('.saveItem').dataset.key=prefix+'-'+s.id
+ syncStars()
+ q('.hlName').textContent=s.name
  q('.hlInfo').textContent=[s.latin,s.animal||'Вид не вказано',s.method].filter(Boolean).join(' · ')
  img.alt=s.name;img.src=s.file
  plane.replaceChildren(img)
@@ -485,6 +522,7 @@ function display(i){
   pin.style.left=a+'%';pin.style.top=b+'%'
   text.textContent=(j+1)+' · '+label
   pin.onclick=text.onclick=()=>{
+   if(s.terms)plane.querySelectorAll('button').forEach(b=>b.classList.add('targetRing'))
    scale=2.5;layout();x=(.5-a/100)*plane.offsetWidth;y=(.5-b/100)*plane.offsetHeight;layout()
   }
   plane.append(pin);key.append(text)
@@ -497,28 +535,48 @@ function display(i){
  for(const link of [source,license]){link.target='_blank';link.rel='noopener'}
  source.textContent=s.author?'Wikimedia Commons':'Veterinary Histology · The Ohio State University'
  source.href=s.source||('https://ohiostate.pressbooks.pub/vethisto/chapter/'+s.chapter+'/#'+(s.lesson?'h5p-iframe-'+s.lesson:'attachment_'+s.id))
+ if(s.terms){
+  if(s.terms.startsWith('CC ')){
+   license.textContent=s.terms
+   license.href='https://creativecommons.org/licenses/'+s.terms.slice(3).toLowerCase().replace(' ','/')+'/'
+  }else{
+   license.textContent=s.terms==='Public domain'?'Суспільне надбання':'Використання із зазначенням авторства'
+   license.href=s.source+'#Licensing'
+  }
+  source.title=decodeURIComponent(s.source.split('/File:')[1]).replaceAll('_',' ')
+  credit.replaceChildren(s.author,' · ',source,' · ',license,document.createElement('br'),
+   s.file.endsWith('.webp')?'Знімок зменшено й збережено у WebP. ':'',
+   'Навчальні позначки та пояснення додано музеєм.')
+ }else{
  license.textContent=!s.author?'CC BY-NC 4.0':s.lic==='CC0'?'CC0 1.0':'CC BY-SA '+s.lic.replace('/de',' DE')
  license.href='https://creativecommons.org/'+(!s.author?'licenses/by-nc/4.0/':s.lic==='CC0'?'publicdomain/zero/1.0/':'licenses/by-sa/'+s.lic+'/')
- credit.replaceChildren(s.author||'© 2017 Ryan Jennings & Christopher Premanandan',' · ',source,' · ',license,document.createElement('br'),s.file.endsWith('.webp')?'Фото адаптовано для вебперегляду (WebP). ':'Фото без змін. ','Українські пояснення додано музеєм.')
+  credit.replaceChildren(s.author||'© 2017 Ryan Jennings & Christopher Premanandan',' · ',source,' · ',license,document.createElement('br'),s.file.endsWith('.webp')?'Фото адаптовано для вебперегляду (WebP). ':'Фото без змін. ','Українські пояснення додано музеєм.')
+ }
  zoom(1)
 }
 function shift(i){
  display((i+slides.length)%slides.length)
- history.replaceState(null,'','#hist-'+slides[index].id)
+ history.replaceState(null,'','#'+prefix+'-'+slides[index].id)
  lab.scrollTop=0
 }
 group.onchange=()=>shift(slides.findIndex(s=>s.group===group.value))
 pick.onchange=()=>shift(Number(pick.value))
 prev.onclick=()=>shift(index-1);next.onclick=()=>shift(index+1)
 close.onclick=()=>lab.close()
-lab.onclose=()=>{if(!lab.open&&location.hash.startsWith('#hist-'))history.replaceState(null,'','#home')}
-window.addEventListener('popstate',()=>{if(lab.open&&!location.hash.startsWith('#hist-'))lab.close()})
-slides.forEach((s,i)=>add('hist-'+s.id,s.name,'Гістологія',['гістологія гістопрепарат',s.group,s.latin,s.animal,s.note].join(' '),()=>{
+q('.saveItem').onclick=()=>toggleSaved(prefix+'-'+slides[index].id)
+lab.onclose=()=>{if(!lab.open&&location.hash.startsWith('#'+prefix+'-'))history.replaceState(null,'','#home')}
+window.addEventListener('popstate',()=>{if(lab.open&&!location.hash.startsWith('#'+prefix+'-'))lab.close()})
+slides.forEach((s,i)=>add(prefix+'-'+s.id,s.name,title,[title,kind,keywords,s.method,s.group,s.latin,s.animal,s.note].join(' '),()=>{
  lab.showModal();display(i);lab.scrollTop=0
 }))
-$('#hist-home').onclick=()=>openItem(db.find(o=>o.id==='hist-'+slides[index].id))
+$('#'+prefix+'-home').onclick=()=>openItem(db.find(o=>o.id===prefix+'-'+slides[index].id))
 const nav=document.createElement('button')
-nav.textContent='Гістологія';nav.onclick=()=>$('#hist-home').click();$('#links').append(nav)
+nav.textContent=title;nav.onclick=()=>$('#'+prefix+'-home').click();$('#links').append(nav)
+}
+
+initGallery(slides,'hist','microscope','Гістологія','Гістопрепарат','')
+initGallery(pathSlides,'path','pathSlides','Патогістологія','Мікропрепарат','патогістологічні мікропрепарати патогістологія гістопрепарат')
+initGallery(xraySlides,'xray','radiographs','Рентгенологія','Рентгенограма','рентгенівські знімки рентгенограми рентгенографія x-ray')
 }
 
 if(location.hash)restore()
@@ -538,12 +596,13 @@ function visit(n){
 all('[data-tour]').forEach(b=>b.onclick=()=>visit(0))
 $('#prev').onclick=()=>visit(step-1);$('#next').onclick=()=>visit(step+1);$('#exit').onclick=home
 $('#horse').onclick=()=>openItem(db.find(x=>x.id==='spec1'))
+function toggleSaved(id){if(fav.has(id))fav.delete(id);else fav.add(id);try{localStorage.vetSaved=JSON.stringify([...fav])}catch{}syncStars()}
 function syncStars(){
  for(const b of all('.saveItem')){const active=fav.has(b.dataset.key);b.textContent=active?'★ В обраному':'☆ До обраного';b.setAttribute('aria-pressed',String(active))}
 }
 for(const el of all('.spec,.utad-spec')){
  const b=document.createElement('button');b.className='saveItem';b.dataset.key=el.id
- b.onclick=()=>{if(fav.has(el.id))fav.delete(el.id);else fav.add(el.id);try{localStorage.vetSaved=JSON.stringify([...fav])}catch{}syncStars()}
+ b.onclick=()=>{toggleSaved(el.id)}
  el.querySelector('.info')?.append(b)
  const img=el.querySelector('.photo img')
  if(!img){const a=el.querySelector('.photo a');if(a&&a.href.includes('search='))a.textContent='Знайти фото ↗';continue}
