@@ -22,7 +22,7 @@ public final class Museum extends Activity {
             if (!local(u)) return null;
             String path=u.getPath();
             if ("/".equals(path)) path="/index.html";
-            if (path!=null && path.matches("/[a-zA-Z0-9_-]+[.](html|js|css|svg|webp|png|jpg)")) {
+            if (path!=null && path.matches("/(?:diagnostics/)?[a-zA-Z0-9_-]+[.](html|js|css|svg|webp|png|jpg)")) {
                 String type=path.endsWith(".js")?"application/javascript":path.endsWith(".css")?"text/css":
                     path.endsWith(".svg")?"image/svg+xml":path.endsWith(".webp")?"image/webp":
                     path.endsWith(".jpg")?"image/jpeg":path.endsWith(".png")?"image/png":"text/html";
@@ -78,7 +78,7 @@ public final class Museum extends Activity {
         web.loadUrl("https://"+HOST+"/index.html");
     }
     @Override public void onBackPressed(){
-        web.evaluateJavascript("(function(){let d=document.querySelector('dialog[open]');if(d){d.close();return true}for(let pair of [['#museum-viewer','#mv-close'],['#drawer','#menu'],['#route','#exit']]){if(!document.querySelector(pair[0]).hidden){document.querySelector(pair[1]).click();return true}}return false})()",handled->{
+        web.evaluateJavascript("(function(){let d=document.querySelector('dialog[open]');if(d){d.close();return true}for(let pair of [['#museum-viewer','#mv-close'],['#drawer','#menu'],['#route','#exit']]){const el=document.querySelector(pair[0]);if(el&&!el.hidden){document.querySelector(pair[1]).click();return true}}return false})()",handled->{
             if(!"true".equals(handled)){if(web.canGoBack())web.goBack();else finish();}
         });
     }

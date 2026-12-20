@@ -14,6 +14,9 @@
 #study .row button{min-width:44px}
 </style>
 <style>
+#summary{display:flex;justify-content:space-between;align-items:center;gap:6px;margin:0 0 12px;color:#c0d7cf;font-size:14px}
+#recent{color:var(--gold);padding:5px 9px}
+#list a:focus-visible{outline:2px solid var(--gold)}
 #list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:12px}
 #list a{display:flex;gap:16px;align-items:center;background:linear-gradient(110deg,#163c34,#0b2421);padding:12px;border:1px solid #b3965b88;border-radius:18px;text-decoration:none}
 #list a:hover{border-color:var(--gold)}
@@ -40,7 +43,7 @@
 </style>
 <main><header><a id="back" href="./">‹ До музею</a><small id="system">Ветеринарний музей</small></header>
 <h1>Фізіологія тварин</h1>
-<div id="list"></div>
+<div id="catalog"><div id="summary"><span></span><button id="recent">До нових експонатів ↓</button></div><div id="list"></div></div>
 <div id="detail" hidden>
 <div id="views"><button id="anatomy">Будова</button><button id="film">▶ Анімація</button></div>
 <div id="gutViews" hidden style="display:flex;gap:5px;margin-bottom:8px;font-size:14px"><button style="flex:1" id="movement">Перистальтика</button><button style="flex:1" id="absorb">Всмоктування</button></div><div id="renalViews" hidden style="display:flex;gap:6px;margin-bottom:8px"><button style="flex:1" id="whole">Нирка</button><button style="flex:1" id="micro">Нефрон</button></div><article id="study">
@@ -101,6 +104,12 @@ const position=i=>(i%2*100)+'% '+(i%4>1?100:0)+'%'
 })
 let organ,points,steps,index,video,ms,running,last,stepMs
 const firstExtra=data.length-physiologyLab.systems.length
+$('#summary span').textContent=$('#list').childElementCount+' систем'
+$('#recent').onclick=()=>{
+ const target=$('#list').children[firstExtra+1]
+ target.focus({preventScroll:true})
+ target.scrollIntoView({block:'start'})
+}
 physiologyLab.atlas.onload=()=>{if(video&&organ>=firstExtra)render()}
 let renalOverview=false
 let absorbing=false
@@ -146,7 +155,7 @@ function route(){
  organ=data.findIndex(d=>'#'+d[0]===location.hash)
  running=video=false
  const home=organ<0
- $('#list').hidden=!home;$('#detail').hidden=home
+ $('#catalog').hidden=!home;$('#detail').hidden=home
  $('#back').href=home?'./':'#'
  $('#back').textContent=home?'‹ До музею':'‹ До систем'
  $('#system').textContent=home?'Ветеринарний музей':data[organ][1]+' система'

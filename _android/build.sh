@@ -10,6 +10,9 @@ cd "$out"
 mkdir -p res/drawable-nodpi res/values assets classes
 cp "$src/../icon192.png" res/drawable-nodpi/emblem.png
 cp "$src"/../{index.html,skeletons35.webp,exhibits35.webp,marks35.webp,anomaly.webp,anomalies.js,ency.js,museum.css,museum.js,access.js,horse.webp,rooms.webp,lungs.webp,organs.js,emblem.svg,icon192.png,icon512.png} assets/
+cp "$src"/../{physiology.html,heart.html,functions.js,tissue.js,lab.js,systems.png,systems-2.webp,heart-section.png,organ-atlas.png,ovary-atlas.png,villus.png} assets/
+mkdir -p assets/diagnostics
+cp "$src"/../diagnostics/* assets/diagnostics/
 cp "$src"/../organ*.webp "$src"/../micro*.jpg "$src"/../micro*.png "$src"/../micro*.webp assets/
 python3 - <<'PY'
 import re
@@ -19,7 +22,7 @@ s=re.sub(r'<a id="directInstall".*?</a>|<button id="installMuseum".*?</button>|<
 open(p,'w').write(s)
 p='assets/access.js'
 s=open(p).read()
-s=s[:s.index('offline.innerHTML=')]+"""offline.innerHTML='<h3>VetMuseum · Android 4.5</h3><p>Описи, пошук, обране та вбудовані ілюстрації доступні без мережі. Для зовнішніх фотографій і 3D потрібен інтернет.</p><a href="https://oleksandrvet.github.io/vet-anatomy-museum/install.html">Перевірити версію на сайті</a>'
+s=s[:s.index('offline.innerHTML=')]+"""offline.innerHTML='<h3>VetMuseum · Android 4.6</h3><p>Описи, пошук, обране та вбудовані ілюстрації доступні без мережі. Для зовнішніх фотографій і 3D потрібен інтернет.</p><a href="https://oleksandrvet.github.io/vet-anatomy-museum/install.html">Перевірити версію на сайті</a>'
 $('#offline').onclick=()=>show('Про застосунок',offline)
 $('#offline').textContent='Про застосунок'
 """+s[s.index("const frame=$('#v3-frame')"):]
