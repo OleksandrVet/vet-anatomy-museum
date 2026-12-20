@@ -55,7 +55,6 @@ function remember(id){
  if(restoring||touring)return
  if(location.hash!=='#'+encodeURIComponent(id))history.pushState(null,'','#'+encodeURIComponent(id))
 }
-window.visitStudyItem=(id,portal)=>{const item=db.find(x=>x.id===id);if(item)openItem(item);else document.getElementById("portal-"+portal).click();return !!item}
 function openItem(item){
  route.hidden=true;restoring=true;item.go();restoring=false;remember(item.id)
 }
@@ -634,12 +633,12 @@ function decorate(el){
  el.prepend(icon)
 }
 document.querySelectorAll('.utad-group>summary,#def-tabs button').forEach(decorate)
-for(const selector of ['#organTabs','#resources','#ency-results']){
+for(const selector of ['#organTabs','#ency-results']){
  const target=document.querySelector(selector)
  if(!target)continue
- const update=()=>target.querySelectorAll(selector==='#resources'?'.tracks button':selector==='#ency-results'?'button small':'button').forEach(decorate)
+ const update=()=>target.querySelectorAll(selector==='#ency-results'?'button small':'button').forEach(decorate)
  update()
- new MutationObserver(update).observe(target,{childList:true,subtree:selector==='#resources'})
+ new MutationObserver(update).observe(target,{childList:true})
 }
 })()
 
