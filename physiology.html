@@ -19,7 +19,7 @@
 #list a:hover{border-color:var(--gold)}
 #list b{display:block;font:23px Georgia;color:var(--gold);margin:4px 0}
 #list i{margin-left:auto;font:26px Georgia;color:var(--gold)}
-#list span{font-size:14px;color:#d5e6df}
+#list span{min-width:0;overflow-wrap:anywhere;font-size:14px;color:#d5e6df}
 .photo{background:url(systems.png) no-repeat;background-size:200% 200%;aspect-ratio:1;border-radius:14px}
 #list .photo{flex:0 0 29%}
 #plate,canvas{width:100%;max-width:510px;margin:auto;display:block;border-radius:18px}
@@ -29,6 +29,14 @@
 #steps{display:flex;gap:6px;margin:10px 0}
 #steps button{flex:1;padding:4px 2px;font-size:clamp(12px,3.3vw,15px)}
 #note{min-height:6em}
+@media(max-width:460px){
+ #list a{gap:10px;padding:10px}
+ #list b{font-size:21px}
+ #study small{font-size:10px}
+ #system{text-align:right;max-width:60%}
+ #steps button{min-width:0;overflow-wrap:anywhere}
+ .tissueInfo{font-size:13px}
+}
 </style>
 <main><header><a id="back" href="./">‹ До музею</a><small id="system">Ветеринарний музей</small></header>
 <h1>Фізіологія тварин</h1>
@@ -50,7 +58,7 @@
 figure.big #tissue{width:min(100vw,95dvh);max-width:none}
 .tissueInfo{text-align:center;font-size:13px;color:#c6dbd6;margin:4px auto}
 </style>
-<script src="lab.js"></script><script src="tissue.js"></script><script>
+<script src="lab.js"></script><script src="tissue.js"></script><script src="functions.js"></script><script>
 const data=[
 ['lungs','Дихальна','Легені','Вентиляція легень',[
 [50,15,'Трахея','Хрящові кільця підтримують просвіт трахеї, якою повітря проходить до бронхів.'],
@@ -80,17 +88,20 @@ const data=[
 [25,57,'Жовте тіло','Утворюється на місці фолікула після овуляції та виробляє прогестерон.']],
 [['Ріст фолікула','Зі збільшенням кількості фолікулярної рідини порожнина росте, а фолікул виступає над поверхнею яєчника.'],
 ['Овуляція','Після піку лютеїнізувального гормону (ЛГ) стінка зрілого фолікула розривається. Ооцит виходить з оточенням із клітин.'],
-['Формування жовтого тіла','Стінка фолікула спадається. Його клітини перебудовуються й утворюють жовте тіло, яке секретує прогестерон.']]]
+['Формування жовтого тіла','Стінка фолікула спадається. Його клітини перебудовуються й утворюють жовте тіло, яке секретує прогестерон.']]],
+...physiologyLab.systems
 ]
 const $=s=>document.querySelector(s)
-const position=i=>(i%2*100)+'% '+(i>1?100:0)+'%'
+const position=i=>(i%2*100)+'% '+(i%4>1?100:0)+'%'
 ;[['heart','Серцево-судинна','Серце','Серцевий цикл'],...data].forEach(([key,sys,name,topic],i)=>{
  const a=document.createElement('a')
  a.href=i?'#'+key:'heart.html'
- a.innerHTML='<div class="photo" style="'+(i?'background-position:'+position(i-1):'background-image:url(heart-section.png);background-size:cover')+'"></div><span>'+sys+' система<b>'+name+'</b>'+topic+'</span><i>›</i>'
+ a.innerHTML='<div class="photo" style="'+(i?(i>4?'background-image:url(systems-2.webp);':'')+'background-position:'+position(i-1):'background-image:url(heart-section.png);background-size:cover')+'"></div><span>'+sys+' система<b>'+name+'</b>'+topic+'</span><i>›</i>'
  $('#list').append(a)
 })
-let organ,points,steps,index,video,ms,running,last
+let organ,points,steps,index,video,ms,running,last,stepMs
+const firstExtra=data.length-physiologyLab.systems.length
+physiologyLab.atlas.onload=()=>{if(video&&organ>=firstExtra)render()}
 let renalOverview=false
 let absorbing=false
 const absorption=[
@@ -133,7 +144,7 @@ function route(){
  absorbing=false
  renalOverview=false
  organ=data.findIndex(d=>'#'+d[0]===location.hash)
- running=false
+ running=video=false
  const home=organ<0
  $('#list').hidden=!home;$('#detail').hidden=home
  $('#back').href=home?'./':'#'
@@ -144,14 +155,19 @@ function route(){
  window.scrollTo(0,0)
  if(home)return
  points=data[organ][4];steps=data[organ][5]
+ stepMs=organ>=firstExtra?10000:7000
+ $('#clock').max=steps.length*stepMs-1
+ $('#plate').style.backgroundImage=organ>=firstExtra?'url(systems-2.webp)':''
  $('#plate').style.backgroundPosition=position(organ)
  for(const [box,items] of [['#plate',points],['#steps',steps]]){
   $(box).replaceChildren()
+  const labels=data[organ][6]||({2:['Фільтрація','Реабсорбція','Секреція'],3:['Ріст','Овуляція','Жовте тіло']})[organ]
   items.forEach((item,i)=>{
    const b=document.createElement('button')
-   b.textContent=box==='#steps'&&organ>=2?(organ===2?['Фільтрація','Реабсорбція','Секреція']:['Ріст','Овуляція','Жовте тіло'])[i]:i+1;b.setAttribute('aria-label',item.at(-2))
+   b.textContent=box==='#steps'&&labels?labels[i]:i+1
+   b.setAttribute('aria-label',item.at(-2))
    if(box==='#plate'){b.style.left=item[0]+'%';b.style.top=item[1]+'%'}
-   b.onclick=()=>{if(video){running=false;ms=7000*i+3400;render()}else select(i)}
+   b.onclick=()=>{if(video){running=false;ms=stepMs*(i+(organ>=firstExtra ? .8 : .49));render()}else select(i)}
    $(box).append(b)
   })
  }
@@ -161,21 +177,22 @@ function select(i){
  const entries=video?steps:points
  index=(i+entries.length)%entries.length
  $('#part').textContent=entries[index].at(-2)
+ if(video)$('#tissue').setAttribute('aria-label',data[organ][2]+' · '+entries[index].at(-2))
  $('#note').textContent=entries[index].at(-1)
  $('#count').textContent=(index+1)+' / '+entries.length
  Array.from($(video?'#steps':'#plate').children).forEach((b,k)=>b.setAttribute('aria-pressed',k===index))
 }
 function mode(v){
- if(!v)specimen(organ,0,false)
+ if(!v){$('#tissue').hidden=true;$('.tissueInfo').hidden=true}
  $('#gutViews').hidden=organ!==1||!v
  $('#renalViews').hidden=organ!==2||!v
- $('#graph').hidden=renalOverview||absorbing
+ $('#graph').hidden=organ>=firstExtra||renalOverview||absorbing
  video=v;running=v;ms=0
  $('#plate').hidden=$('#browse').hidden=v
  $('#stats').hidden=$('#controls').hidden=!v
  $('#film').setAttribute('aria-pressed',v);$('#anatomy').setAttribute('aria-pressed',!v)
  $('#hint').textContent=v?'Анімація · 7 с на етап при 1×. Натисніть номер, щоб зупинити показ.':'Навчальна реконструкція · Оберіть позначку'
- select(0);if(v){$('#hint').textContent=absorbing?'Блакитним показано шлях до крові, золотим — шлях жирів до лімфи.':renalOverview?'Нирка свині · Оберіть «Нефрон» для детального перегляду.':'Криві у відносних одиницях за етапами. Ведіть пальцем по графіку для покадрового перегляду.';render()}
+ select(0);if(v){$('#hint').textContent=organ>=firstExtra?'Етап триває 10 с при 1×. Натисніть його назву, щоб зупинити показ.':absorbing?'Блакитним показано шлях до крові, золотим — шлях жирів до лімфи.':renalOverview?'Нирка свині · Оберіть «Нефрон» для детального перегляду.':'Криві у відносних одиницях за етапами. Ведіть пальцем по графіку для покадрового перегляду.';render()}
 }
 $('#film').onclick=()=>organ===2?renalMode(true):organ===1?gutMode(false):mode(true);$('#anatomy').onclick=()=>mode(false)
 $('#prev').onclick=()=>select(index-1);$('#next').onclick=()=>select(index+1)
@@ -184,14 +201,15 @@ $('#reset').onclick=()=>mode(true)
 $('#clock').oninput=e=>{running=false;ms=+e.target.value;render()}
 const gold='#ffda92',red='#dc7768',blue='#79e7ea'
 function render(){
- const t=ms/7000,k=Math.floor(t)
+ const t=ms/stepMs,k=Math.floor(t)
  if(index!==k)select(k)
  $('#clock').value=ms;$('#play').textContent=running?'Пауза':'Пуск'
+ if(organ>=firstExtra){physiologyLab.paint(organ-firstExtra,t);return}
  if(!absorbing&&!renalOverview)drawLab(t)
  specimen(organ,t,true)
 }
 function frame(now){
- if(running&&!document.hidden&&now-last<32){requestAnimationFrame(frame);return}if(running&&!document.hidden){ms=(ms+Math.min(100,now-last)*Number($('#speed').value))%21000;render()}
+ if(running&&!document.hidden&&now-last<32){requestAnimationFrame(frame);return}if(running&&!document.hidden){ms=(ms+Math.min(100,now-last)*Number($('#speed').value))%(stepMs*steps.length);render()}
  last=now;requestAnimationFrame(frame)
 }
 last=performance.now();onhashchange=route;route();requestAnimationFrame(frame)
